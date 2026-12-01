@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "536201859500",
+    "project_id": "water-purifier-da686",
+    "storage_bucket": "water-purifier-da686.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:536201859500:android:b6ce07ed1f17f3fd416a09",
+        "android_client_info": {
+          "package_name": "org.waterpurifier.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCxEZVSAn3Fr49FuApmqurOgt7Vy3Nubqo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

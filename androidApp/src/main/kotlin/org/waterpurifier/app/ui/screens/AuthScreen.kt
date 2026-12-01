@@ -1,0 +1,545 @@
+package org.waterpurifier.app.ui.screens
+
+import androidx.compose.animation.*
+import androidx.compose.animation.core.*
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.border
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.*
+import androidx.compose.material.icons.outlined.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.blur
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.scale
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import org.waterpurifier.app.ui.AppViewModel
+import org.waterpurifier.app.ui.components.LeafletMapPicker
+import kotlin.math.sin
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun AuthScreen(vm: AppViewModel) {
+    var isSignUp by remember { mutableStateOf(false) }
+    var role by remember { mutableStateOf("customer") }
+    var name by remember { mutableStateOf("") }
+    var email by remember { mutableStateOf("") }
+    var phone by remember { mutableStateOf("") }
+    var password by remember { mutableStateOf("") }
+    var passVisible by remember { mutableStateOf(false) }
+    var businessName by remember { mutableStateOf("") }
+    var address by remember { mutableStateOf("") }
+    var showMap by remember { mutableStateOf(false) }
+
+    val scrollState = rememberScrollState()
+    val configuration = LocalConfiguration.current
+
+    // Shake animation for error
+    val shakeOffset = remember { Animatable(0f) }
+    LaunchedEffect(vm.errorMessage) {
+        if (vm.errorMessage != null) {
+            repeat(5) {
+                shakeOffset.animateTo(12f, tween(40))
+                shakeOffset.animateTo(-12f, tween(40))
+            }
+            shakeOffset.animateTo(0f, tween(40))
+        }
+    }
+
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Color(0xFF082F49)) // Deepest ocean base
+    ) {
+        // 1. Animated Deep-Ocean Hero Header
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .fillMaxHeight(0.42f)
+        ) {
+            // Animated Water Orbs/Waves
+            val infiniteTransition = rememberInfiniteTransition(label = "waterWaves")
+            val wave1 by infiniteTransition.animateFloat(
+                initialValue = 0f, targetValue = 2f * Math.PI.toFloat(),
+                animationSpec = infiniteRepeatable(tween(8000, easing = LinearEasing), RepeatMode.Restart), label = ""
+            )
+            val wave2 by infiniteTransition.animateFloat(
+                initialValue = 0f, targetValue = 2f * Math.PI.toFloat(),
+                animationSpec = infiniteRepeatable(tween(12000, easing = LinearEasing), RepeatMode.Restart), label = ""
+            )
+
+            Canvas(modifier = Modifier.fillMaxSize()) {
+                val baseGradient = Brush.verticalGradient(
+                    listOf(Color(0xFF082F49), Color(0xFF0369A1), Color(0xFF06B6D4))
+                )
+                drawRect(brush = baseGradient)
+
+                // Translucent Orbs
+                drawCircle(
+                    color = Color(0xFF38BDF8).copy(alpha = 0.15f),
+                    radius = 150.dp.toPx(),
+                    center = Offset(
+                        size.width * 0.2f + (sin(wave1.toDouble()) * 40).toFloat(),
+                        size.height * 0.4f + (sin(wave2.toDouble()) * 30).toFloat()
+                    )
+                )
+                drawCircle(
+                    color = Color(0xFF06B6D4).copy(alpha = 0.1f),
+                    radius = 200.dp.toPx(),
+                    center = Offset(
+                        size.width * 0.8f + (sin(wave2.toDouble()) * 60).toFloat(),
+                        size.height * 0.2f + (sin(wave1.toDouble()) * 40).toFloat()
+                    )
+                )
+            }
+
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .statusBarsPadding()
+                    .padding(top = 32.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                // Frosted Glass Badge
+                val breathingScale by infiniteTransition.animateFloat(
+                    initialValue = 1f, targetValue = 1.05f,
+                    animationSpec = infiniteRepeatable(tween(2000, easing = FastOutSlowInEasing), RepeatMode.Reverse), label = "breathing"
+                )
+
+                Box(
+                    contentAlignment = Alignment.Center,
+                    modifier = Modifier
+                        .size(90.dp)
+                        .scale(breathingScale)
+                        .shadow(12.dp, RoundedCornerShape(24.dp), ambientColor = Color(0xFF06B6D4), spotColor = Color(0xFF06B6D4))
+                        .background(Color.White.copy(alpha = 0.15f), RoundedCornerShape(24.dp))
+                        .border(1.dp, Color.White.copy(alpha = 0.3f), RoundedCornerShape(24.dp))
+                ) {
+                    Icon(
+                        Icons.Default.WaterDrop,
+                        contentDescription = null,
+                        tint = Color.White,
+                        modifier = Modifier.size(48.dp)
+                    )
+                }
+
+                Spacer(Modifier.height(24.dp))
+                Text(
+                    "AquaPure • Smart Water Systems",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = Color.White.copy(alpha = 0.8f),
+                    fontWeight = FontWeight.Medium,
+                    letterSpacing = 0.5.sp
+                )
+                
+                AnimatedContent(
+                    targetState = isSignUp,
+                    transitionSpec = {
+                        (fadeIn(tween(400)) + scaleIn(initialScale = 0.92f)) togetherWith 
+                        (fadeOut(tween(400)) + scaleOut(targetScale = 0.92f))
+                    }, label = "headline"
+                ) { signingUp ->
+                    Text(
+                        if (signingUp) "Create account" else "Welcome back",
+                        style = MaterialTheme.typography.displaySmall.copy(fontSize = 34.sp),
+                        fontWeight = FontWeight.Bold,
+                        color = Color.White,
+                        modifier = Modifier.padding(top = 4.dp)
+                    )
+                }
+            }
+        }
+
+        // 2. Curved Bottom Sheet Surface
+        Box(
+            modifier = Modifier.fillMaxSize()
+        ) {
+            Surface(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .fillMaxHeight(0.65f)
+                    .align(Alignment.BottomCenter)
+                    .animateContentSize(spring(stiffness = Spring.StiffnessMediumLow)),
+                shape = RoundedCornerShape(topStart = 36.dp, topEnd = 36.dp),
+                color = MaterialTheme.colorScheme.surface,
+                tonalElevation = 2.dp
+            ) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .verticalScroll(scrollState)
+                        .padding(horizontal = 28.dp, vertical = 32.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    // Sliding Pill Switch
+                    BoxWithConstraints(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(54.dp)
+                            .clip(RoundedCornerShape(50))
+                            .background(Color(0xFFE2E8F0))
+                            .padding(4.dp)
+                    ) {
+                        val width = maxWidth
+                        val pillWidth = width / 2
+                        val pillOffset by animateDpAsState(
+                            targetValue = if (isSignUp) pillWidth else 0.dp,
+                            animationSpec = spring(stiffness = Spring.StiffnessMediumLow, dampingRatio = Spring.DampingRatioLowBouncy),
+                            label = "pillSlide"
+                        )
+
+                        // The Sliding Pill Indicator
+                        Box(
+                            modifier = Modifier
+                                .width(pillWidth)
+                                .fillMaxHeight()
+                                .offset(x = pillOffset)
+                                .shadow(2.dp, RoundedCornerShape(50))
+                                .background(Color.White, RoundedCornerShape(50))
+                        )
+
+                        Row(modifier = Modifier.fillMaxSize()) {
+                            Box(
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .fillMaxHeight()
+                                    .clickable(
+                                        interactionSource = remember { MutableInteractionSource() },
+                                        indication = null
+                                    ) { isSignUp = false; vm.errorMessage = null },
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Text(
+                                    "Sign In",
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = if (!isSignUp) Color(0xFF0C4A6E) else Color(0xFF64748B)
+                                )
+                            }
+                            Box(
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .fillMaxHeight()
+                                    .clickable(
+                                        interactionSource = remember { MutableInteractionSource() },
+                                        indication = null
+                                    ) { isSignUp = true; vm.errorMessage = null },
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Text(
+                                    "Create Account",
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = if (isSignUp) Color(0xFF0C4A6E) else Color(0xFF64748B)
+                                )
+                            }
+                        }
+                    }
+
+                    Spacer(Modifier.height(32.dp))
+
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .graphicsLayer { translationX = shakeOffset.value }
+                    ) {
+                        // 3. Form Inputs
+                        AnimatedVisibility(
+                            visible = isSignUp,
+                            enter = expandVertically() + fadeIn(),
+                            exit = shrinkVertically() + fadeOut()
+                        ) {
+                            Column {
+                                // Role Selection
+                                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                                    RoleCard(
+                                        title = "Customer",
+                                        icon = Icons.Default.Person,
+                                        selected = role == "customer",
+                                        onClick = { role = "customer" }
+                                    )
+                                    RoleCard(
+                                        title = "Dealer",
+                                        icon = Icons.Default.Storefront,
+                                        selected = role == "dealer",
+                                        onClick = { role = "dealer" }
+                                    )
+                                }
+                                Spacer(Modifier.height(20.dp))
+
+                                AuthTextField(
+                                    value = name,
+                                    onValueChange = { name = it },
+                                    label = "Full Name",
+                                    icon = Icons.Outlined.Person
+                                )
+                                Spacer(Modifier.height(16.dp))
+                                AuthTextField(
+                                    value = phone,
+                                    onValueChange = { phone = it },
+                                    label = "Phone Number",
+                                    icon = Icons.Outlined.Phone,
+                                    keyboardType = KeyboardType.Phone
+                                )
+                                Spacer(Modifier.height(16.dp))
+
+                                if (role == "dealer") {
+                                    AuthTextField(
+                                        value = businessName,
+                                        onValueChange = { businessName = it },
+                                        label = "Business Name",
+                                        icon = Icons.Outlined.Business
+                                    )
+                                    Spacer(Modifier.height(16.dp))
+                                }
+
+                                // Address Picker
+                                if (showMap) {
+                                    Box(modifier = Modifier.fillMaxWidth().height(250.dp).clip(RoundedCornerShape(16.dp))) {
+                                        LeafletMapPicker { _, lat, lon ->
+                                            vm.reverseGeocode(lat, lon) { address = it }
+                                            showMap = false
+                                        }
+                                    }
+                                    TextButton(onClick = { showMap = false }, modifier = Modifier.align(Alignment.End)) {
+                                        Text("Close Map")
+                                    }
+                                } else {
+                                    AuthTextField(
+                                        value = address,
+                                        onValueChange = { address = it; vm.searchAddress(it) },
+                                        label = "Delivery Address",
+                                        icon = Icons.Outlined.LocationOn,
+                                        trailingIcon = {
+                                            IconButton(onClick = { showMap = true }) {
+                                                Icon(Icons.Default.Map, null, tint = Color(0xFF0284C7))
+                                            }
+                                        }
+                                    )
+                                    vm.addressSuggestions.take(2).forEach { suggestion ->
+                                        Text(
+                                            text = suggestion,
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = Color(0xFF0284C7),
+                                            modifier = Modifier
+                                                .fillMaxWidth()
+                                                .clickable { address = suggestion; vm.clearAddressSuggestions() }
+                                                .padding(8.dp, 4.dp)
+                                        )
+                                    }
+                                }
+                                Spacer(Modifier.height(16.dp))
+                            }
+                        }
+
+                        AuthTextField(
+                            value = email,
+                            onValueChange = { email = it },
+                            label = "Email",
+                            icon = Icons.Outlined.Email,
+                            keyboardType = KeyboardType.Email
+                        )
+                        Spacer(Modifier.height(16.dp))
+                        AuthTextField(
+                            value = password,
+                            onValueChange = { password = it },
+                            label = "Password",
+                            icon = Icons.Outlined.Lock,
+                            isPassword = true,
+                            passVisible = passVisible,
+                            onToggleVisible = { passVisible = !passVisible },
+                            imeAction = ImeAction.Done
+                        )
+
+                        if (!isSignUp) {
+                            Text(
+                                "Forgot password?",
+                                color = Color(0xFF0C4A6E),
+                                style = MaterialTheme.typography.labelLarge,
+                                fontWeight = FontWeight.SemiBold,
+                                modifier = Modifier
+                                    .align(Alignment.End)
+                                    .padding(top = 12.dp)
+                                    .clickable { /* Handle reset */ }
+                            )
+                        }
+
+                        // Error Banner
+                        vm.errorMessage?.let { msg ->
+                            Spacer(Modifier.height(20.dp))
+                            Surface(
+                                color = Color(0xFFFEF2F2),
+                                shape = RoundedCornerShape(12.dp),
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                                    Icon(Icons.Default.ErrorOutline, null, tint = Color(0xFFDC2626), modifier = Modifier.size(18.dp))
+                                    Spacer(Modifier.width(8.dp))
+                                    Text(msg, color = Color(0xFF991B1B), style = MaterialTheme.typography.bodySmall)
+                                }
+                            }
+                        }
+                    }
+
+                    Spacer(Modifier.height(32.dp))
+
+                    // 4. Gradient CTA Button
+                    val interactionSource = remember { MutableInteractionSource() }
+                    val isPressed by interactionSource.collectIsPressedAsState()
+                    val buttonScale by animateFloatAsState(if (isPressed) 0.97f else 1f, label = "buttonPress")
+
+                    Button(
+                        onClick = {
+                            if (isSignUp) {
+                                vm.signUp(name, email, phone, password, role, businessName, address)
+                            } else {
+                                vm.signIn(email, password)
+                            }
+                        },
+                        enabled = !vm.isLoading,
+                        interactionSource = interactionSource,
+                        contentPadding = PaddingValues(0.dp),
+                        shape = RoundedCornerShape(50),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(56.dp)
+                            .scale(buttonScale)
+                            .shadow(12.dp, RoundedCornerShape(50), ambientColor = Color(0xFF0284C7), spotColor = Color(0xFF0284C7))
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .background(
+                                    Brush.horizontalGradient(
+                                        listOf(Color(0xFF0C4A6E), Color(0xFF0284C7), Color(0xFF06B6D4))
+                                    )
+                                ),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            AnimatedContent(targetState = vm.isLoading, label = "buttonLoading") { loading ->
+                                if (loading) {
+                                    CircularProgressIndicator(modifier = Modifier.size(24.dp), color = Color.White, strokeWidth = 2.dp)
+                                } else {
+                                    Text(
+                                        if (isSignUp) "Create Account" else "Sign In",
+                                        fontSize = 18.sp,
+                                        fontWeight = FontWeight.Bold,
+                                        color = Color.White
+                                    )
+                                }
+                            }
+                        }
+                    }
+
+                    Spacer(Modifier.height(24.dp))
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Icon(Icons.Default.LocalOffer, null, tint = Color(0xFF94A3B8), modifier = Modifier.size(14.dp))
+                        Text(
+                            "Retail • Wholesale • 24/7 Service",
+                            style = MaterialTheme.typography.labelMedium,
+                            color = Color(0xFF94A3B8)
+                        )
+                    }
+                    Spacer(Modifier.height(32.dp))
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun RowScope.RoleCard(title: String, icon: androidx.compose.ui.graphics.vector.ImageVector, selected: Boolean, onClick: () -> Unit) {
+    Surface(
+        onClick = onClick,
+        modifier = Modifier.weight(1f),
+        shape = RoundedCornerShape(16.dp),
+        color = if (selected) Color(0xFFF0F9FF) else Color(0xFFF1F5F9),
+        border = if (selected) androidx.compose.foundation.BorderStroke(2.dp, Color(0xFF0284C7)) else null
+    ) {
+        Column(
+            modifier = Modifier.padding(12.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Icon(
+                icon, null, 
+                tint = if (selected) Color(0xFF0284C7) else Color(0xFF64748B),
+                modifier = Modifier.size(24.dp)
+            )
+            Spacer(Modifier.height(4.dp))
+            Text(
+                title, 
+                style = MaterialTheme.typography.labelLarge,
+                fontWeight = FontWeight.Bold,
+                color = if (selected) Color(0xFF0284C7) else Color(0xFF64748B)
+            )
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun AuthTextField(
+    value: String,
+    onValueChange: (String) -> Unit,
+    label: String,
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    isPassword: Boolean = false,
+    passVisible: Boolean = false,
+    onToggleVisible: () -> Unit = {},
+    keyboardType: KeyboardType = KeyboardType.Text,
+    imeAction: ImeAction = ImeAction.Next,
+    trailingIcon: @Composable (() -> Unit)? = null
+) {
+    TextField(
+        value = value,
+        onValueChange = onValueChange,
+        placeholder = { Text(label, color = Color(0xFF94A3B8)) },
+        leadingIcon = { Icon(icon, null, tint = Color(0xFF64748B)) },
+        trailingIcon = if (isPassword) {
+            {
+                IconButton(onClick = onToggleVisible) {
+                    Icon(if (passVisible) Icons.Default.VisibilityOff else Icons.Default.Visibility, null, tint = Color(0xFF64748B))
+                }
+            }
+        } else trailingIcon,
+        visualTransformation = if (isPassword && !passVisible) PasswordVisualTransformation() else VisualTransformation.None,
+        keyboardOptions = KeyboardOptions(keyboardType = keyboardType, imeAction = imeAction),
+        shape = RoundedCornerShape(16.dp),
+        colors = TextFieldDefaults.colors(
+            focusedContainerColor = Color(0xFFF1F5F9),
+            unfocusedContainerColor = Color(0xFFF1F5F9),
+            focusedIndicatorColor = Color.Transparent,
+            unfocusedIndicatorColor = Color.Transparent,
+            disabledIndicatorColor = Color.Transparent
+        ),
+        modifier = Modifier.fillMaxWidth()
+    )
+}

@@ -1,0 +1,1002 @@
+[
+  {
+    "id": "purifier-01",
+    "name": "AquaPure Pro RO+UV+UF 10L",
+    "category": "Purifiers",
+    "brand": "AquaPure",
+    "description": "7-stage RO+UV+UF water purifier with active copper mineralizer and TDS controller.",
+    "specs": {
+      "capacity": "10 L",
+      "stages": "7 Stages",
+      "purification": "RO+UV+UF+Copper",
+      "warranty": "1 Year"
+    },
+    "retailPrice": 12499,
+    "wholesalePrice": 9200,
+    "minBulkQty": 5,
+    "stock": 40,
+    "rating": 4.6,
+    "imageUrl": "https://res.cloudinary.com/dxsa8eueh/image/upload/v1796143191/water-purifier/purifier-01.png",
+    "isActive": true
+  },
+  {
+    "id": "purifier-02",
+    "name": "AquaPure Ace Alkaline 12L RO",
+    "category": "Purifiers",
+    "brand": "AquaPure",
+    "description": "Alkaline RO purifier that balances pH to 8.5+ with smart LED filter change alerts.",
+    "specs": {
+      "capacity": "12 L",
+      "stages": "8 Stages",
+      "purification": "RO+UV+Alkaline",
+      "warranty": "1 Year"
+    },
+    "retailPrice": 14999,
+    "wholesalePrice": 11100,
+    "minBulkQty": 5,
+    "stock": 30,
+    "rating": 4.7,
+    "imageUrl": "https://res.cloudinary.com/dxsa8eueh/image/upload/v1796143193/water-purifier/purifier-02.png",
+    "isActive": true
+  },
+  {
+    "id": "purifier-03",
+    "name": "CrystalFlow Edge Wall-Mount RO 8L",
+    "category": "Purifiers",
+    "brand": "CrystalFlow",
+    "description": "Compact wall-mounted RO+TDS purifier ideal for borewell and municipal water.",
+    "specs": {
+      "capacity": "8 L",
+      "stages": "6 Stages",
+      "purification": "RO+TDS",
+      "warranty": "1 Year"
+    },
+    "retailPrice": 8999,
+    "wholesalePrice": 6500,
+    "minBulkQty": 5,
+    "stock": 55,
+    "rating": 4.4,
+    "imageUrl": "https://res.cloudinary.com/dxsa8eueh/image/upload/v1796143195/water-purifier/purifier-03.png",
+    "isActive": true
+  },
+  {
+    "id": "purifier-04",
+    "name": "CrystalFlow UV+UF Gravity 18L",
+    "category": "Purifiers",
+    "brand": "CrystalFlow",
+    "description": "Non-electric gravity UF purifier with high-capacity 18L food-grade tank.",
+    "specs": {
+      "capacity": "18 L",
+      "stages": "4 Stages",
+      "purification": "UF+Carbon",
+      "warranty": "1 Year"
+    },
+    "retailPrice": 3299,
+    "wholesalePrice": 2350,
+    "minBulkQty": 10,
+    "stock": 70,
+    "rating": 4.3,
+    "imageUrl": "https://res.cloudinary.com/dxsa8eueh/image/upload/v1796143198/water-purifier/purifier-04.png",
+    "isActive": true
+  },
+  {
+    "id": "purifier-05",
+    "name": "PureZen Under-Sink RO 10L",
+    "category": "Purifiers",
+    "brand": "PureZen",
+    "description": "Space-saving under-the-counter RO purifier with pressurized stainless steel faucet.",
+    "specs": {
+      "capacity": "10 L",
+      "stages": "6 Stages",
+      "purification": "RO+Post-Carbon",
+      "warranty": "2 Years"
+    },
+    "retailPrice": 16499,
+    "wholesalePrice": 12200,
+    "minBulkQty": 4,
+    "stock": 25,
+    "rating": 4.8,
+    "imageUrl": "https://res.cloudinary.com/dxsa8eueh/image/upload/v1796143201/water-purifier/purifier-05.png",
+    "isActive": true
+  },
+  {
+    "id": "purifier-06",
+    "name": "PureZen Copper Max RO+UV 12L",
+    "category": "Purifiers",
+    "brand": "PureZen",
+    "description": "Dual RO+UV purifier with genuine copper cartridge and digital TDS display.",
+    "specs": {
+      "capacity": "12 L",
+      "stages": "7 Stages",
+      "purification": "RO+UV+Copper",
+      "warranty": "1 Year"
+    },
+    "retailPrice": 13799,
+    "wholesalePrice": 10200,
+    "minBulkQty": 5,
+    "stock": 35,
+    "rating": 4.5,
+    "imageUrl": "https://res.cloudinary.com/dxsa8eueh/image/upload/v1796143203/water-purifier/purifier-06.png",
+    "isActive": true
+  },
+  {
+    "id": "purifier-07",
+    "name": "HydroGuard 25 LPH Commercial RO",
+    "category": "Purifiers",
+    "brand": "HydroGuard",
+    "description": "25 liters/hour commercial RO system built for offices, clinics, and cafes.",
+    "specs": {
+      "capacity": "25 LPH",
+      "stages": "5 Stages",
+      "purification": "Commercial RO",
+      "warranty": "1 Year"
+    },
+    "retailPrice": 21500,
+    "wholesalePrice": 16200,
+    "minBulkQty": 3,
+    "stock": 20,
+    "rating": 4.6,
+    "imageUrl": "https://res.cloudinary.com/dxsa8eueh/image/upload/v1796143207/water-purifier/purifier-07.png",
+    "isActive": true
+  },
+  {
+    "id": "purifier-08",
+    "name": "HydroGuard 50 LPH Industrial RO",
+    "category": "Purifiers",
+    "brand": "HydroGuard",
+    "description": "Heavy-duty 50 LPH RO plant with dual 300 GPD membranes and SS skid frame.",
+    "specs": {
+      "capacity": "50 LPH",
+      "stages": "5 Stages",
+      "purification": "Commercial RO+UV",
+      "warranty": "1 Year"
+    },
+    "retailPrice": 34999,
+    "wholesalePrice": 26800,
+    "minBulkQty": 2,
+    "stock": 12,
+    "rating": 4.7,
+    "imageUrl": "https://res.cloudinary.com/dxsa8eueh/image/upload/v1796143210/water-purifier/purifier-08.png",
+    "isActive": true
+  },
+  {
+    "id": "purifier-09",
+    "name": "BlueWave Smart IoT RO 9L",
+    "category": "Purifiers",
+    "brand": "BlueWave",
+    "description": "Wi-Fi enabled RO purifier with live TDS monitoring and filter life tracking.",
+    "specs": {
+      "capacity": "9 L",
+      "stages": "7 Stages",
+      "purification": "RO+UV+Mineral",
+      "warranty": "2 Years"
+    },
+    "retailPrice": 17999,
+    "wholesalePrice": 13500,
+    "minBulkQty": 4,
+    "stock": 22,
+    "rating": 4.7,
+    "imageUrl": "https://res.cloudinary.com/dxsa8eueh/image/upload/v1796143211/water-purifier/purifier-09.png",
+    "isActive": true
+  },
+  {
+    "id": "purifier-10",
+    "name": "BlueWave Eco UV+UF 7L",
+    "category": "Purifiers",
+    "brand": "BlueWave",
+    "description": "Zero-water-wastage UV+UF purifier for low-TDS municipal water supplies.",
+    "specs": {
+      "capacity": "7 L",
+      "stages": "5 Stages",
+      "purification": "UV+UF",
+      "warranty": "1 Year"
+    },
+    "retailPrice": 6499,
+    "wholesalePrice": 4700,
+    "minBulkQty": 6,
+    "stock": 48,
+    "rating": 4.2,
+    "imageUrl": "https://res.cloudinary.com/dxsa8eueh/image/upload/v1796143212/water-purifier/purifier-10.png",
+    "isActive": true
+  },
+  {
+    "id": "purifier-11",
+    "name": "AquaPure Hot & Cold RO 10L",
+    "category": "Purifiers",
+    "brand": "AquaPure",
+    "description": "Instant hot, normal, and cold water RO purifier with child-lock safety tap.",
+    "specs": {
+      "capacity": "10 L",
+      "stages": "7 Stages",
+      "purification": "RO+UV+Temp",
+      "warranty": "1 Year"
+    },
+    "retailPrice": 22999,
+    "wholesalePrice": 17500,
+    "minBulkQty": 3,
+    "stock": 18,
+    "rating": 4.8,
+    "imageUrl": "https://res.cloudinary.com/dxsa8eueh/image/upload/v1796143213/water-purifier/purifier-11.png",
+    "isActive": true
+  },
+  {
+    "id": "purifier-12",
+    "name": "CrystalFlow Stainless Tank RO 10L",
+    "category": "Purifiers",
+    "brand": "CrystalFlow",
+    "description": "304-grade stainless steel storage tank RO+UV purifier for zero plastic contact.",
+    "specs": {
+      "capacity": "10 L",
+      "stages": "6 Stages",
+      "purification": "RO+UV+SS Tank",
+      "warranty": "2 Years"
+    },
+    "retailPrice": 15999,
+    "wholesalePrice": 11900,
+    "minBulkQty": 4,
+    "stock": 28,
+    "rating": 4.6,
+    "imageUrl": "https://res.cloudinary.com/dxsa8eueh/image/upload/v1796143214/water-purifier/purifier-12.png",
+    "isActive": true
+  },
+  {
+    "id": "dispenser-01",
+    "name": "ChillStream Top-Load Hot & Cold Dispenser",
+    "category": "Dispensers",
+    "brand": "ChillStream",
+    "description": "Floor-standing top-load water dispenser with 20L cabinet and stainless steel tanks.",
+    "specs": {
+      "type": "Top-Load",
+      "cooling": "Compressor",
+      "taps": "Hot/Normal/Cold"
+    },
+    "retailPrice": 9499,
+    "wholesalePrice": 7100,
+    "minBulkQty": 4,
+    "stock": 30,
+    "rating": 4.5,
+    "imageUrl": "https://res.cloudinary.com/dxsa8eueh/image/upload/v1796143215/water-purifier/dispenser-01.png",
+    "isActive": true
+  },
+  {
+    "id": "dispenser-02",
+    "name": "ChillStream Bottom-Load Pro Dispenser",
+    "category": "Dispensers",
+    "brand": "ChillStream",
+    "description": "Concealed bottom-load bottle dispenser with effortless bottle swap and LED indicators.",
+    "specs": {
+      "type": "Bottom-Load",
+      "cooling": "Compressor",
+      "taps": "Hot/Normal/Cold"
+    },
+    "retailPrice": 13999,
+    "wholesalePrice": 10600,
+    "minBulkQty": 3,
+    "stock": 20,
+    "rating": 4.7,
+    "imageUrl": "https://res.cloudinary.com/dxsa8eueh/image/upload/v1796143216/water-purifier/dispenser-02.png",
+    "isActive": true
+  },
+  {
+    "id": "dispenser-03",
+    "name": "AquaPure Tabletop Mini Dispenser",
+    "category": "Dispensers",
+    "brand": "AquaPure",
+    "description": "Compact countertop hot & cold water dispenser for home kitchens and studio offices.",
+    "specs": {
+      "type": "Tabletop",
+      "cooling": "Thermoelectric",
+      "taps": "Hot/Cold"
+    },
+    "retailPrice": 5999,
+    "wholesalePrice": 4400,
+    "minBulkQty": 5,
+    "stock": 42,
+    "rating": 4.3,
+    "imageUrl": "https://res.cloudinary.com/dxsa8eueh/image/upload/v1796143217/water-purifier/dispenser-03.png",
+    "isActive": true
+  },
+  {
+    "id": "dispenser-04",
+    "name": "HydroGuard 40L Stainless Water Cooler",
+    "category": "Dispensers",
+    "brand": "HydroGuard",
+    "description": "Heavy-duty 40L stainless steel commercial water cooler with dual faucets.",
+    "specs": {
+      "capacity": "40 L",
+      "body": "SS 304",
+      "taps": "2 Cold Taps"
+    },
+    "retailPrice": 24500,
+    "wholesalePrice": 19200,
+    "minBulkQty": 2,
+    "stock": 15,
+    "rating": 4.6,
+    "imageUrl": "https://res.cloudinary.com/dxsa8eueh/image/upload/v1796143218/water-purifier/dispenser-04.png",
+    "isActive": true
+  },
+  {
+    "id": "dispenser-05",
+    "name": "HydroGuard 80L UV Water Cooler",
+    "category": "Dispensers",
+    "brand": "HydroGuard",
+    "description": "80-liter institutional water cooler with built-in UV purification stage.",
+    "specs": {
+      "capacity": "80 L",
+      "body": "SS 304",
+      "purification": "UV Built-in"
+    },
+    "retailPrice": 32999,
+    "wholesalePrice": 25900,
+    "minBulkQty": 2,
+    "stock": 10,
+    "rating": 4.7,
+    "imageUrl": "https://res.cloudinary.com/dxsa8eueh/image/upload/v1796143220/water-purifier/dispenser-05.png",
+    "isActive": true
+  },
+  {
+    "id": "dispenser-06",
+    "name": "PureZen POU Direct-Pipe RO Dispenser",
+    "category": "Dispensers",
+    "brand": "PureZen",
+    "description": "Bottleless point-of-use dispenser with integrated 5-stage RO filtration.",
+    "specs": {
+      "type": "POU Bottleless",
+      "stages": "5 Stages",
+      "taps": "Hot/Cold"
+    },
+    "retailPrice": 19999,
+    "wholesalePrice": 15200,
+    "minBulkQty": 3,
+    "stock": 16,
+    "rating": 4.6,
+    "imageUrl": "https://res.cloudinary.com/dxsa8eueh/image/upload/v1796143224/water-purifier/dispenser-06.png",
+    "isActive": true
+  },
+  {
+    "id": "dispenser-07",
+    "name": "BlueWave Touchless Sensor Dispenser",
+    "category": "Dispensers",
+    "brand": "BlueWave",
+    "description": "IR-sensor contactless floor dispenser designed for hospitals and corporate lobbies.",
+    "specs": {
+      "type": "Touchless IR",
+      "cooling": "Compressor",
+      "taps": "Normal/Cold"
+    },
+    "retailPrice": 16499,
+    "wholesalePrice": 12400,
+    "minBulkQty": 3,
+    "stock": 18,
+    "rating": 4.5,
+    "imageUrl": "https://res.cloudinary.com/dxsa8eueh/image/upload/v1796143226/water-purifier/dispenser-07.png",
+    "isActive": true
+  },
+  {
+    "id": "dispenser-08",
+    "name": "ChillStream USB Rechargeable Bottle Pump",
+    "category": "Dispensers",
+    "brand": "ChillStream",
+    "description": "Portable USB-C automatic dispenser pump compatible with standard 20L water jars.",
+    "specs": {
+      "battery": "1200 mAh",
+      "charging": "USB-C",
+      "compatibility": "20L Jars"
+    },
+    "retailPrice": 599,
+    "wholesalePrice": 340,
+    "minBulkQty": 20,
+    "stock": 150,
+    "rating": 4.4,
+    "imageUrl": "https://res.cloudinary.com/dxsa8eueh/image/upload/v1796143227/water-purifier/dispenser-08.png",
+    "isActive": true
+  },
+  {
+    "id": "dispenser-09",
+    "name": "CrystalFlow Glass & Steel Counter Dispenser",
+    "category": "Dispensers",
+    "brand": "CrystalFlow",
+    "description": "8L borosilicate countertop dispenser with food-grade stainless steel spigot.",
+    "specs": {
+      "capacity": "8 L",
+      "material": "Borosilicate + SS",
+      "type": "Gravity"
+    },
+    "retailPrice": 2499,
+    "wholesalePrice": 1750,
+    "minBulkQty": 8,
+    "stock": 35,
+    "rating": 4.3,
+    "imageUrl": "https://res.cloudinary.com/dxsa8eueh/image/upload/v1796143228/water-purifier/dispenser-09.png",
+    "isActive": true
+  },
+  {
+    "id": "dispenser-10",
+    "name": "AquaPure Office Cabinet Dispenser",
+    "category": "Dispensers",
+    "brand": "AquaPure",
+    "description": "Top-load hot/normal/cold dispenser with 16L lower storage refrigerator cabinet.",
+    "specs": {
+      "type": "Top-Load + Fridge",
+      "cooling": "Compressor",
+      "taps": "3 Taps"
+    },
+    "retailPrice": 11499,
+    "wholesalePrice": 8700,
+    "minBulkQty": 4,
+    "stock": 24,
+    "rating": 4.5,
+    "imageUrl": "https://res.cloudinary.com/dxsa8eueh/image/upload/v1796143230/water-purifier/dispenser-10.png",
+    "isActive": true
+  },
+  {
+    "id": "pump-01",
+    "name": "HighFlow 100 GPD RO Booster Pump",
+    "category": "Pumps",
+    "brand": "HighFlow",
+    "description": "24V DC heavy-duty diaphragm booster pump for domestic RO water purifiers.",
+    "specs": {
+      "flowRate": "100 GPD",
+      "voltage": "24V DC",
+      "pressure": "125 PSI"
+    },
+    "retailPrice": 1850,
+    "wholesalePrice": 1250,
+    "minBulkQty": 10,
+    "stock": 85,
+    "rating": 4.6,
+    "imageUrl": "https://res.cloudinary.com/dxsa8eueh/image/upload/v1796143231/water-purifier/pump-01.png",
+    "isActive": true
+  },
+  {
+    "id": "pump-02",
+    "name": "HighFlow 75 GPD Copper-Winding Pump",
+    "category": "Pumps",
+    "brand": "HighFlow",
+    "description": "Low-noise 100% copper-winding 75 GPD booster pump for standard home RO units.",
+    "specs": {
+      "flowRate": "75 GPD",
+      "voltage": "24V DC",
+      "pressure": "100 PSI"
+    },
+    "retailPrice": 1599,
+    "wholesalePrice": 1050,
+    "minBulkQty": 10,
+    "stock": 100,
+    "rating": 4.5,
+    "imageUrl": "https://res.cloudinary.com/dxsa8eueh/image/upload/v1796143232/water-purifier/pump-02.png",
+    "isActive": true
+  },
+  {
+    "id": "pump-03",
+    "name": "Kemflo 300 GPD Commercial Booster Pump",
+    "category": "Pumps",
+    "brand": "Kemflo",
+    "description": "36V DC high-pressure booster pump engineered for 25–50 LPH commercial RO plants.",
+    "specs": {
+      "flowRate": "300 GPD",
+      "voltage": "36V DC",
+      "pressure": "130 PSI"
+    },
+    "retailPrice": 3999,
+    "wholesalePrice": 2850,
+    "minBulkQty": 5,
+    "stock": 40,
+    "rating": 4.7,
+    "imageUrl": "https://res.cloudinary.com/dxsa8eueh/image/upload/v1796143233/water-purifier/pump-03.png",
+    "isActive": true
+  },
+  {
+    "id": "pump-04",
+    "name": "Kemflo 150 GPD Heavy Duty RO Pump",
+    "category": "Pumps",
+    "brand": "Kemflo",
+    "description": "Self-priming 150 GPD pump for high-TDS borewell water up to 2500 ppm.",
+    "specs": {
+      "flowRate": "150 GPD",
+      "voltage": "24V DC",
+      "pressure": "130 PSI"
+    },
+    "retailPrice": 2399,
+    "wholesalePrice": 1680,
+    "minBulkQty": 8,
+    "stock": 60,
+    "rating": 4.6,
+    "imageUrl": "https://res.cloudinary.com/dxsa8eueh/image/upload/v1796143235/water-purifier/pump-04.png",
+    "isActive": true
+  },
+  {
+    "id": "pump-05",
+    "name": "AquaPro 48V 400 GPD Twin-Head Pump",
+    "category": "Pumps",
+    "brand": "AquaPro",
+    "description": "Commercial 400 GPD diaphragm pump with brass quick-connect fittings.",
+    "specs": {
+      "flowRate": "400 GPD",
+      "voltage": "48V DC",
+      "pressure": "140 PSI"
+    },
+    "retailPrice": 5299,
+    "wholesalePrice": 3900,
+    "minBulkQty": 4,
+    "stock": 25,
+    "rating": 4.7,
+    "imageUrl": "https://res.cloudinary.com/dxsa8eueh/image/upload/v1796143236/water-purifier/pump-05.png",
+    "isActive": true
+  },
+  {
+    "id": "pump-06",
+    "name": "HighFlow Complete RO Pump Head Kit",
+    "category": "Pumps",
+    "brand": "HighFlow",
+    "description": "Replacement diaphragm pump head assembly compatible with 75–100 GPD motors.",
+    "specs": {
+      "compatibility": "75-100 GPD",
+      "material": "Nylon + Santoprene",
+      "includes": "3 Screws"
+    },
+    "retailPrice": 549,
+    "wholesalePrice": 330,
+    "minBulkQty": 20,
+    "stock": 120,
+    "rating": 4.4,
+    "imageUrl": "https://res.cloudinary.com/dxsa8eueh/image/upload/v1796143237/water-purifier/pump-06.png",
+    "isActive": true
+  },
+  {
+    "id": "pump-07",
+    "name": "HydroGuard 0.5 HP SS Raw Water Pump",
+    "category": "Pumps",
+    "brand": "HydroGuard",
+    "description": "Single-phase AC stainless steel centrifugal feed pump for 100–250 LPH RO plants.",
+    "specs": {
+      "power": "0.5 HP",
+      "voltage": "230V AC",
+      "material": "SS 304"
+    },
+    "retailPrice": 6800,
+    "wholesalePrice": 5100,
+    "minBulkQty": 3,
+    "stock": 18,
+    "rating": 4.5,
+    "imageUrl": "https://res.cloudinary.com/dxsa8eueh/image/upload/v1796143238/water-purifier/pump-07.png",
+    "isActive": true
+  },
+  {
+    "id": "pump-08",
+    "name": "PureZen Silent 100 GPD Smart Pump",
+    "category": "Pumps",
+    "brand": "PureZen",
+    "description": "Vibration-damped silent booster pump with thermal overload protection.",
+    "specs": {
+      "flowRate": "100 GPD",
+      "noise": "< 42 dB",
+      "voltage": "24V DC"
+    },
+    "retailPrice": 2150,
+    "wholesalePrice": 1490,
+    "minBulkQty": 10,
+    "stock": 55,
+    "rating": 4.6,
+    "imageUrl": "https://res.cloudinary.com/dxsa8eueh/image/upload/v1796143239/water-purifier/pump-08.png",
+    "isActive": true
+  },
+  {
+    "id": "pump-09",
+    "name": "AquaPro 24V Permeate Transfer Pump",
+    "category": "Pumps",
+    "brand": "AquaPro",
+    "description": "Compact 24V DC transfer pump for moving purified water to overhead coolers.",
+    "specs": {
+      "flowRate": "2.2 LPM",
+      "voltage": "24V DC",
+      "lift": "15 ft"
+    },
+    "retailPrice": 1750,
+    "wholesalePrice": 1200,
+    "minBulkQty": 10,
+    "stock": 45,
+    "rating": 4.3,
+    "imageUrl": "https://res.cloudinary.com/dxsa8eueh/image/upload/v1796143241/water-purifier/pump-09.png",
+    "isActive": true
+  },
+  {
+    "id": "pump-10",
+    "name": "HighFlow Anti-Vibration Pump Mounting Bracket",
+    "category": "Pumps",
+    "brand": "HighFlow",
+    "description": "Steel L-bracket with 4 rubber grommets to eliminate RO booster pump humming.",
+    "specs": {
+      "material": "Powder-Coated Steel",
+      "grommets": "4 Rubber",
+      "fit": "Universal"
+    },
+    "retailPrice": 249,
+    "wholesalePrice": 130,
+    "minBulkQty": 25,
+    "stock": 200,
+    "rating": 4.4,
+    "imageUrl": "https://res.cloudinary.com/dxsa8eueh/image/upload/v1796143242/water-purifier/pump-10.png",
+    "isActive": true
+  },
+  {
+    "id": "filter-01",
+    "name": "AquaPure 10-Inch Spun PP Sediment Filter (Pack of 4)",
+    "category": "Filters",
+    "brand": "AquaPure",
+    "description": "5-micron food-grade polypropylene spun filter cartridges for sand, silt, and rust.",
+    "specs": {
+      "micron": "5 Micron",
+      "size": "10 inch",
+      "pack": "4 Units"
+    },
+    "retailPrice": 499,
+    "wholesalePrice": 260,
+    "minBulkQty": 20,
+    "stock": 250,
+    "rating": 4.6,
+    "imageUrl": "https://res.cloudinary.com/dxsa8eueh/image/upload/v1796143244/water-purifier/filter-01.png",
+    "isActive": true
+  },
+  {
+    "id": "filter-02",
+    "name": "CrystalFlow Inline Sediment + Carbon Filter Combo",
+    "category": "Filters",
+    "brand": "CrystalFlow",
+    "description": "Universal 10-inch inline sediment and granular activated carbon filter pair.",
+    "specs": {
+      "size": "10 inch Inline",
+      "media": "PP + Coconut Carbon",
+      "life": "6000 L"
+    },
+    "retailPrice": 699,
+    "wholesalePrice": 390,
+    "minBulkQty": 15,
+    "stock": 180,
+    "rating": 4.5,
+    "imageUrl": "https://res.cloudinary.com/dxsa8eueh/image/upload/v1796143245/water-purifier/filter-02.png",
+    "isActive": true
+  },
+  {
+    "id": "filter-03",
+    "name": "PureZen 80 GPD High-TDS RO Membrane",
+    "category": "Filters",
+    "brand": "PureZen",
+    "description": "Thin-film composite RO membrane rated for up to 2500 ppm TDS with 97% salt rejection.",
+    "specs": {
+      "capacity": "80 GPD",
+      "maxTDS": "2500 ppm",
+      "rejection": "97%"
+    },
+    "retailPrice": 1499,
+    "wholesalePrice": 890,
+    "minBulkQty": 10,
+    "stock": 140,
+    "rating": 4.7,
+    "imageUrl": "https://res.cloudinary.com/dxsa8eueh/image/upload/v1796143246/water-purifier/filter-03.png",
+    "isActive": true
+  },
+  {
+    "id": "filter-04",
+    "name": "PureZen 100 GPD Ultra RO Membrane",
+    "category": "Filters",
+    "brand": "PureZen",
+    "description": "High-recovery 100 GPD TFC membrane compatible with all 1812 RO housings.",
+    "specs": {
+      "capacity": "100 GPD",
+      "size": "1812 Standard",
+      "maxTDS": "2000 ppm"
+    },
+    "retailPrice": 1699,
+    "wholesalePrice": 1020,
+    "minBulkQty": 10,
+    "stock": 110,
+    "rating": 4.6,
+    "imageUrl": "https://res.cloudinary.com/dxsa8eueh/image/upload/v1796143248/water-purifier/filter-04.png",
+    "isActive": true
+  },
+  {
+    "id": "filter-05",
+    "name": "AquaPure Copper + Alkaline Mineral Cartridge",
+    "category": "Filters",
+    "brand": "AquaPure",
+    "description": "4-in-1 post-RO cartridge infusing active copper, zinc, calcium, and alkaline pH.",
+    "specs": {
+      "stages": "4-in-1 Mineral",
+      "pHBoost": "8.0 - 8.5",
+      "life": "6000 L"
+    },
+    "retailPrice": 899,
+    "wholesalePrice": 480,
+    "minBulkQty": 15,
+    "stock": 130,
+    "rating": 4.5,
+    "imageUrl": "https://res.cloudinary.com/dxsa8eueh/image/upload/v1796143250/water-purifier/filter-05.png",
+    "isActive": true
+  },
+  {
+    "id": "filter-06",
+    "name": "BlueWave 0.01 Micron Hollow Fiber UF Membrane",
+    "category": "Filters",
+    "brand": "BlueWave",
+    "description": "Ultrafiltration membrane cartridge that removes bacteria and cysts without electricity.",
+    "specs": {
+      "poreSize": "0.01 Micron",
+      "size": "8 inch Inline",
+      "life": "8000 L"
+    },
+    "retailPrice": 649,
+    "wholesalePrice": 350,
+    "minBulkQty": 15,
+    "stock": 95,
+    "rating": 4.4,
+    "imageUrl": "https://res.cloudinary.com/dxsa8eueh/image/upload/v1796143253/water-purifier/filter-06.png",
+    "isActive": true
+  },
+  {
+    "id": "filter-07",
+    "name": "CrystalFlow Complete Annual RO Service Kit (6-Piece)",
+    "category": "Filters",
+    "brand": "CrystalFlow",
+    "description": "All-in-one replacement kit: spun, sediment, pre-carbon, 80 GPD membrane, post-carbon & mineral.",
+    "specs": {
+      "pieces": "6 Cartridges",
+      "fit": "Universal RO",
+      "life": "1 Year"
+    },
+    "retailPrice": 2499,
+    "wholesalePrice": 1550,
+    "minBulkQty": 8,
+    "stock": 75,
+    "rating": 4.7,
+    "imageUrl": "https://res.cloudinary.com/dxsa8eueh/image/upload/v1796143255/water-purifier/filter-07.png",
+    "isActive": true
+  },
+  {
+    "id": "filter-08",
+    "name": "HydroGuard 20-Inch Jumbo Carbon Block Filter",
+    "category": "Filters",
+    "brand": "HydroGuard",
+    "description": "20-inch CTO extruded carbon block cartridge for commercial RO pre-filtration.",
+    "specs": {
+      "size": "20 x 4.5 inch",
+      "micron": "5 Micron",
+      "media": "CTO Carbon"
+    },
+    "retailPrice": 1299,
+    "wholesalePrice": 780,
+    "minBulkQty": 10,
+    "stock": 60,
+    "rating": 4.5,
+    "imageUrl": "https://res.cloudinary.com/dxsa8eueh/image/upload/v1796143256/water-purifier/filter-08.png",
+    "isActive": true
+  },
+  {
+    "id": "filter-09",
+    "name": "BlueWave Silver-Impregnated Post-Carbon Filter",
+    "category": "Filters",
+    "brand": "BlueWave",
+    "description": "Final polishing coconut-shell carbon filter for sweet, odor-free drinking water.",
+    "specs": {
+      "size": "10 inch Inline",
+      "connector": "1/4 inch QC",
+      "life": "6000 L"
+    },
+    "retailPrice": 449,
+    "wholesalePrice": 240,
+    "minBulkQty": 20,
+    "stock": 160,
+    "rating": 4.4,
+    "imageUrl": "https://res.cloudinary.com/dxsa8eueh/image/upload/v1796143257/water-purifier/filter-09.png",
+    "isActive": true
+  },
+  {
+    "id": "filter-10",
+    "name": "AquaPure Iron & Hardness Pre-Filter Cartridge",
+    "category": "Filters",
+    "brand": "AquaPure",
+    "description": "Specialty resin + KDF pre-filter media to reduce dissolved iron and scale buildup.",
+    "specs": {
+      "media": "Resin + KDF",
+      "size": "10 inch",
+      "life": "4000 L"
+    },
+    "retailPrice": 799,
+    "wholesalePrice": 450,
+    "minBulkQty": 12,
+    "stock": 80,
+    "rating": 4.3,
+    "imageUrl": "https://res.cloudinary.com/dxsa8eueh/image/upload/v1796143259/water-purifier/filter-10.png",
+    "isActive": true
+  },
+  {
+    "id": "spare-01",
+    "name": "AquaPure 24V 2.5A RO SMPS Power Adapter",
+    "category": "Spares",
+    "brand": "AquaPure",
+    "description": "Surge-protected 24V DC 2.5A SMPS power supply for domestic RO booster pumps and SV.",
+    "specs": {
+      "output": "24V DC 2.5A",
+      "input": "100-270V AC",
+      "protection": "Overload & Surge"
+    },
+    "retailPrice": 599,
+    "wholesalePrice": 330,
+    "minBulkQty": 15,
+    "stock": 140,
+    "rating": 4.5,
+    "imageUrl": "https://res.cloudinary.com/dxsa8eueh/image/upload/v1796143260/water-purifier/spare-01.png",
+    "isActive": true
+  },
+  {
+    "id": "spare-02",
+    "name": "HighFlow 24V DC Solenoid Valve (SV)",
+    "category": "Spares",
+    "brand": "HighFlow",
+    "description": "1/4-inch push-fit brass-core solenoid valve to shut off feed water automatically.",
+    "specs": {
+      "voltage": "24V DC",
+      "portSize": "1/4 inch",
+      "pressure": "0-120 PSI"
+    },
+    "retailPrice": 399,
+    "wholesalePrice": 210,
+    "minBulkQty": 20,
+    "stock": 175,
+    "rating": 4.5,
+    "imageUrl": "https://res.cloudinary.com/dxsa8eueh/image/upload/v1796143261/water-purifier/spare-02.png",
+    "isActive": true
+  },
+  {
+    "id": "spare-03",
+    "name": "CrystalFlow 10-Inch Heavy Pre-Filter Housing + Spanner",
+    "category": "Spares",
+    "brand": "CrystalFlow",
+    "description": "Double O-ring leak-proof 10-inch pre-filter bowl with wall bracket, nipples, and wrench.",
+    "specs": {
+      "size": "10 inch",
+      "oRings": "Double",
+      "includes": "Spanner + Nipples"
+    },
+    "retailPrice": 499,
+    "wholesalePrice": 270,
+    "minBulkQty": 15,
+    "stock": 130,
+    "rating": 4.6,
+    "imageUrl": "https://res.cloudinary.com/dxsa8eueh/image/upload/v1796143263/water-purifier/spare-03.png",
+    "isActive": true
+  },
+  {
+    "id": "spare-04",
+    "name": "PureZen 1812 RO Membrane Housing + Push Elbows",
+    "category": "Spares",
+    "brand": "PureZen",
+    "description": "Food-grade polypropylene 1812 membrane housing with 3 quick-connect elbow fittings.",
+    "specs": {
+      "size": "1812 Universal",
+      "fittings": "3 QC Elbows",
+      "oRings": "Dual Seal"
+    },
+    "retailPrice": 349,
+    "wholesalePrice": 185,
+    "minBulkQty": 20,
+    "stock": 160,
+    "rating": 4.4,
+    "imageUrl": "https://res.cloudinary.com/dxsa8eueh/image/upload/v1796143264/water-purifier/spare-04.png",
+    "isActive": true
+  },
+  {
+    "id": "spare-05",
+    "name": "BlueWave 11W UV Lamp + Quartz Glass + Choke Kit",
+    "category": "Spares",
+    "brand": "BlueWave",
+    "description": "Complete 11W germicidal UV sterilization kit with 4-pin Philips-type tube and ballast.",
+    "specs": {
+      "wattage": "11W",
+      "wavelength": "253.7 nm",
+      "includes": "Lamp + Quartz + Choke"
+    },
+    "retailPrice": 899,
+    "wholesalePrice": 520,
+    "minBulkQty": 10,
+    "stock": 85,
+    "rating": 4.6,
+    "imageUrl": "https://res.cloudinary.com/dxsa8eueh/image/upload/v1796143266/water-purifier/spare-05.png",
+    "isActive": true
+  },
+  {
+    "id": "spare-06",
+    "name": "AquaPure Digital Pocket TDS Meter (0–9990 ppm)",
+    "category": "Spares",
+    "brand": "AquaPure",
+    "description": "Factory-calibrated LCD TDS & temperature tester with hold function and leather pouch.",
+    "specs": {
+      "range": "0-9990 ppm",
+      "accuracy": "+/- 2%",
+      "battery": "2x LR44"
+    },
+    "retailPrice": 399,
+    "wholesalePrice": 210,
+    "minBulkQty": 20,
+    "stock": 190,
+    "rating": 4.7,
+    "imageUrl": "https://res.cloudinary.com/dxsa8eueh/image/upload/v1796143267/water-purifier/spare-06.png",
+    "isActive": true
+  },
+  {
+    "id": "spare-07",
+    "name": "CrystalFlow 1/4-Inch Food Grade RO Tubing (10 Meters)",
+    "category": "Spares",
+    "brand": "CrystalFlow",
+    "description": "Flexible LLDPE 1/4-inch white water purifier pipe roll, burst-tested to 250 PSI.",
+    "specs": {
+      "diameter": "1/4 inch OD",
+      "length": "10 Meters",
+      "material": "LLDPE"
+    },
+    "retailPrice": 299,
+    "wholesalePrice": 145,
+    "minBulkQty": 25,
+    "stock": 220,
+    "rating": 4.5,
+    "imageUrl": "https://res.cloudinary.com/dxsa8eueh/image/upload/v1796143269/water-purifier/spare-07.png",
+    "isActive": true
+  },
+  {
+    "id": "spare-08",
+    "name": "HighFlow TDS Controller & Flow Restrictor (FR 450)",
+    "category": "Spares",
+    "brand": "HighFlow",
+    "description": "Combo pack of 1/4-inch needle TDS adjuster valve and 450cc membrane flow restrictor.",
+    "specs": {
+      "flow": "450 cc/min",
+      "port": "1/4 inch QC",
+      "pack": "TDS + FR450"
+    },
+    "retailPrice": 249,
+    "wholesalePrice": 120,
+    "minBulkQty": 25,
+    "stock": 210,
+    "rating": 4.4,
+    "imageUrl": "https://res.cloudinary.com/dxsa8eueh/image/upload/v1796143271/water-purifier/spare-08.png",
+    "isActive": true
+  },
+  {
+    "id": "spare-09",
+    "name": "PureZen Float Switch + Tank Level Sensor",
+    "category": "Spares",
+    "brand": "PureZen",
+    "description": "Micro-switch float sensor that cuts off RO pump & SMPS when storage tank is full.",
+    "specs": {
+      "type": "Normally Closed",
+      "wireLength": "60 cm",
+      "fit": "Universal"
+    },
+    "retailPrice": 199,
+    "wholesalePrice": 95,
+    "minBulkQty": 30,
+    "stock": 240,
+    "rating": 4.5,
+    "imageUrl": "https://res.cloudinary.com/dxsa8eueh/image/upload/v1796143272/water-purifier/spare-09.png",
+    "isActive": true
+  },
+  {
+    "id": "spare-10",
+    "name": "AquaPure RO Installation Diverter Valve & Connector Kit",
+    "category": "Spares",
+    "brand": "AquaPure",
+    "description": "Chrome-plated 1/2-inch brass tap diverter valve with 1/4-inch ball valve and Teflon tape.",
+    "specs": {
+      "material": "Brass Chrome",
+      "thread": "1/2 inch BSP",
+      "outlet": "1/4 inch"
+    },
+    "retailPrice": 329,
+    "wholesalePrice": 175,
+    "minBulkQty": 20,
+    "stock": 150,
+    "rating": 4.6,
+    "imageUrl": "https://res.cloudinary.com/dxsa8eueh/image/upload/v1796143273/water-purifier/spare-10.png",
+    "isActive": true
+  }
+]

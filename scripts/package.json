@@ -1,0 +1,13 @@
+{
+  "name": "water-purifier-seed-scripts",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "upload-images": "node upload_images.js",
+    "seed": "node seed.js"
+  },
+  "dependencies": {
+    "cloudinary": "^2.5.1",
+    "firebase-admin": "^13.0.2"
+  }
+}
