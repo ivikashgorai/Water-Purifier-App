@@ -22,3 +22,4 @@ scripts/images
 !*.xcworkspace/contents.xcworkspacedata
 **/xcshareddata/WorkspaceSettings.xcsettings
 node_modules/
+admin-panel/
