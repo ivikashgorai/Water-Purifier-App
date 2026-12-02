@@ -76,9 +76,9 @@ fun AuthScreen(vm: AppViewModel) {
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color(0xFF082F49)) // Deepest ocean base
+            .background(Color(0xFF0F2942)) // Nordic Mineral Deep Navy base
     ) {
-        // 1. Animated Deep-Ocean Hero Header
+        // 1. Subtle Nordic Mineral Hero Header (#0F2942 -> #164E63)
         Box(
             modifier = Modifier
                 .fillMaxWidth()
@@ -97,13 +97,13 @@ fun AuthScreen(vm: AppViewModel) {
 
             Canvas(modifier = Modifier.fillMaxSize()) {
                 val baseGradient = Brush.verticalGradient(
-                    listOf(Color(0xFF082F49), Color(0xFF0369A1), Color(0xFF06B6D4))
+                    listOf(Color(0xFF0F2942), Color(0xFF164E63))
                 )
                 drawRect(brush = baseGradient)
 
-                // Translucent Orbs
+                // Subtle Mineral Orbs
                 drawCircle(
-                    color = Color(0xFF38BDF8).copy(alpha = 0.15f),
+                    color = Color(0xFF0E7490).copy(alpha = 0.22f),
                     radius = 150.dp.toPx(),
                     center = Offset(
                         size.width * 0.2f + (sin(wave1.toDouble()) * 40).toFloat(),
@@ -111,7 +111,7 @@ fun AuthScreen(vm: AppViewModel) {
                     )
                 )
                 drawCircle(
-                    color = Color(0xFF06B6D4).copy(alpha = 0.1f),
+                    color = Color(0xFF22D3EE).copy(alpha = 0.08f),
                     radius = 200.dp.toPx(),
                     center = Offset(
                         size.width * 0.8f + (sin(wave2.toDouble()) * 60).toFloat(),
@@ -138,15 +138,14 @@ fun AuthScreen(vm: AppViewModel) {
                     modifier = Modifier
                         .size(90.dp)
                         .scale(breathingScale)
-                        .shadow(12.dp, RoundedCornerShape(24.dp), ambientColor = Color(0xFF06B6D4), spotColor = Color(0xFF06B6D4))
-                        .background(Color.White.copy(alpha = 0.15f), RoundedCornerShape(24.dp))
-                        .border(1.dp, Color.White.copy(alpha = 0.3f), RoundedCornerShape(24.dp))
+                        .background(Color.White.copy(alpha = 0.12f), RoundedCornerShape(24.dp))
+                        .border(1.dp, Color.White.copy(alpha = 0.25f), RoundedCornerShape(24.dp))
                 ) {
                     Icon(
                         Icons.Default.WaterDrop,
                         contentDescription = null,
-                        tint = Color.White,
-                        modifier = Modifier.size(48.dp)
+                        tint = Color(0xFFECFEFF),
+                        modifier = Modifier.size(46.dp)
                     )
                 }
 
@@ -187,9 +186,9 @@ fun AuthScreen(vm: AppViewModel) {
                     .fillMaxHeight(0.65f)
                     .align(Alignment.BottomCenter)
                     .animateContentSize(spring(stiffness = Spring.StiffnessMediumLow)),
-                shape = RoundedCornerShape(topStart = 36.dp, topEnd = 36.dp),
+                shape = RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp),
                 color = MaterialTheme.colorScheme.surface,
-                tonalElevation = 2.dp
+                tonalElevation = 0.dp
             ) {
                 Column(
                     modifier = Modifier
@@ -202,9 +201,9 @@ fun AuthScreen(vm: AppViewModel) {
                     BoxWithConstraints(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(54.dp)
+                            .height(52.dp)
                             .clip(RoundedCornerShape(50))
-                            .background(Color(0xFFE2E8F0))
+                            .background(MaterialTheme.colorScheme.surfaceVariant)
                             .padding(4.dp)
                     ) {
                         val width = maxWidth
@@ -221,8 +220,9 @@ fun AuthScreen(vm: AppViewModel) {
                                 .width(pillWidth)
                                 .fillMaxHeight()
                                 .offset(x = pillOffset)
-                                .shadow(2.dp, RoundedCornerShape(50))
-                                .background(Color.White, RoundedCornerShape(50))
+                                .shadow(1.dp, RoundedCornerShape(50))
+                                .background(MaterialTheme.colorScheme.surface, RoundedCornerShape(50))
+                                .border(1.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(50))
                         )
 
                         Row(modifier = Modifier.fillMaxSize()) {
@@ -239,7 +239,7 @@ fun AuthScreen(vm: AppViewModel) {
                                 Text(
                                     "Sign In",
                                     fontWeight = FontWeight.SemiBold,
-                                    color = if (!isSignUp) Color(0xFF0C4A6E) else Color(0xFF64748B)
+                                    color = if (!isSignUp) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                             }
                             Box(
@@ -255,7 +255,7 @@ fun AuthScreen(vm: AppViewModel) {
                                 Text(
                                     "Create Account",
                                     fontWeight = FontWeight.SemiBold,
-                                    color = if (isSignUp) Color(0xFF0C4A6E) else Color(0xFF64748B)
+                                    color = if (isSignUp) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                             }
                         }
@@ -320,14 +320,11 @@ fun AuthScreen(vm: AppViewModel) {
 
                                 // Address Picker
                                 if (showMap) {
-                                    Box(modifier = Modifier.fillMaxWidth().height(250.dp).clip(RoundedCornerShape(16.dp))) {
-                                        LeafletMapPicker { _, lat, lon ->
-                                            vm.reverseGeocode(lat, lon) { address = it }
-                                            showMap = false
-                                        }
-                                    }
-                                    TextButton(onClick = { showMap = false }, modifier = Modifier.align(Alignment.End)) {
-                                        Text("Close Map")
+                                    LeafletMapPicker(
+                                        onClose = { showMap = false }
+                                    ) { _, lat, lon ->
+                                        vm.reverseGeocode(lat, lon) { address = it }
+                                        showMap = false
                                     }
                                 } else {
                                     AuthTextField(
@@ -337,7 +334,7 @@ fun AuthScreen(vm: AppViewModel) {
                                         icon = Icons.Outlined.LocationOn,
                                         trailingIcon = {
                                             IconButton(onClick = { showMap = true }) {
-                                                Icon(Icons.Default.Map, null, tint = Color(0xFF0284C7))
+                                                Icon(Icons.Default.Map, null, tint = MaterialTheme.colorScheme.secondary)
                                             }
                                         }
                                     )
@@ -345,7 +342,7 @@ fun AuthScreen(vm: AppViewModel) {
                                         Text(
                                             text = suggestion,
                                             style = MaterialTheme.typography.bodySmall,
-                                            color = Color(0xFF0284C7),
+                                            color = MaterialTheme.colorScheme.secondary,
                                             modifier = Modifier
                                                 .fillMaxWidth()
                                                 .clickable { address = suggestion; vm.clearAddressSuggestions() }
@@ -379,7 +376,7 @@ fun AuthScreen(vm: AppViewModel) {
                         if (!isSignUp) {
                             Text(
                                 "Forgot password?",
-                                color = Color(0xFF0C4A6E),
+                                color = MaterialTheme.colorScheme.secondary,
                                 style = MaterialTheme.typography.labelLarge,
                                 fontWeight = FontWeight.SemiBold,
                                 modifier = Modifier
@@ -393,14 +390,14 @@ fun AuthScreen(vm: AppViewModel) {
                         vm.errorMessage?.let { msg ->
                             Spacer(Modifier.height(20.dp))
                             Surface(
-                                color = Color(0xFFFEF2F2),
+                                color = MaterialTheme.colorScheme.errorContainer,
                                 shape = RoundedCornerShape(12.dp),
                                 modifier = Modifier.fillMaxWidth()
                             ) {
                                 Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
-                                    Icon(Icons.Default.ErrorOutline, null, tint = Color(0xFFDC2626), modifier = Modifier.size(18.dp))
+                                    Icon(Icons.Default.ErrorOutline, null, tint = MaterialTheme.colorScheme.error, modifier = Modifier.size(18.dp))
                                     Spacer(Modifier.width(8.dp))
-                                    Text(msg, color = Color(0xFF991B1B), style = MaterialTheme.typography.bodySmall)
+                                    Text(msg, color = MaterialTheme.colorScheme.onErrorContainer, style = MaterialTheme.typography.bodySmall)
                                 }
                             }
                         }
@@ -408,7 +405,7 @@ fun AuthScreen(vm: AppViewModel) {
 
                     Spacer(Modifier.height(32.dp))
 
-                    // 4. Gradient CTA Button
+                    // 4. Primary Solid Nordic CTA Button
                     val interactionSource = remember { MutableInteractionSource() }
                     val isPressed by interactionSource.collectIsPressedAsState()
                     val buttonScale by animateFloatAsState(if (isPressed) 0.97f else 1f, label = "buttonPress")
@@ -423,35 +420,30 @@ fun AuthScreen(vm: AppViewModel) {
                         },
                         enabled = !vm.isLoading,
                         interactionSource = interactionSource,
-                        contentPadding = PaddingValues(0.dp),
-                        shape = RoundedCornerShape(50),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = MaterialTheme.colorScheme.primary,
+                            contentColor = MaterialTheme.colorScheme.onPrimary
+                        ),
+                        shape = RoundedCornerShape(16.dp),
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(56.dp)
+                            .height(54.dp)
                             .scale(buttonScale)
-                            .shadow(12.dp, RoundedCornerShape(50), ambientColor = Color(0xFF0284C7), spotColor = Color(0xFF0284C7))
                     ) {
-                        Box(
-                            modifier = Modifier
-                                .fillMaxSize()
-                                .background(
-                                    Brush.horizontalGradient(
-                                        listOf(Color(0xFF0C4A6E), Color(0xFF0284C7), Color(0xFF06B6D4))
-                                    )
-                                ),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            AnimatedContent(targetState = vm.isLoading, label = "buttonLoading") { loading ->
-                                if (loading) {
-                                    CircularProgressIndicator(modifier = Modifier.size(24.dp), color = Color.White, strokeWidth = 2.dp)
-                                } else {
-                                    Text(
-                                        if (isSignUp) "Create Account" else "Sign In",
-                                        fontSize = 18.sp,
-                                        fontWeight = FontWeight.Bold,
-                                        color = Color.White
-                                    )
-                                }
+                        AnimatedContent(targetState = vm.isLoading, label = "buttonLoading") { loading ->
+                            if (loading) {
+                                CircularProgressIndicator(
+                                    modifier = Modifier.size(22.dp),
+                                    color = MaterialTheme.colorScheme.onPrimary,
+                                    strokeWidth = 2.dp
+                                )
+                            } else {
+                                Text(
+                                    if (isSignUp) "Create Account" else "Sign In",
+                                    fontSize = 16.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.onPrimary
+                                )
                             }
                         }
                     }
@@ -461,11 +453,11 @@ fun AuthScreen(vm: AppViewModel) {
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        Icon(Icons.Default.LocalOffer, null, tint = Color(0xFF94A3B8), modifier = Modifier.size(14.dp))
+                        Icon(Icons.Default.LocalOffer, null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(14.dp))
                         Text(
                             "Retail • Wholesale • 24/7 Service",
                             style = MaterialTheme.typography.labelMedium,
-                            color = Color(0xFF94A3B8)
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
                     Spacer(Modifier.height(32.dp))
@@ -480,25 +472,29 @@ fun RowScope.RoleCard(title: String, icon: androidx.compose.ui.graphics.vector.I
     Surface(
         onClick = onClick,
         modifier = Modifier.weight(1f),
-        shape = RoundedCornerShape(16.dp),
-        color = if (selected) Color(0xFFF0F9FF) else Color(0xFFF1F5F9),
-        border = if (selected) androidx.compose.foundation.BorderStroke(2.dp, Color(0xFF0284C7)) else null
+        shape = RoundedCornerShape(14.dp),
+        color = if (selected) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surface,
+        tonalElevation = 0.dp,
+        border = androidx.compose.foundation.BorderStroke(
+            width = if (selected) 1.5.dp else 1.dp,
+            color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline
+        )
     ) {
         Column(
             modifier = Modifier.padding(12.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Icon(
-                icon, null, 
-                tint = if (selected) Color(0xFF0284C7) else Color(0xFF64748B),
-                modifier = Modifier.size(24.dp)
+                icon, null,
+                tint = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.size(22.dp)
             )
             Spacer(Modifier.height(4.dp))
             Text(
-                title, 
+                title,
                 style = MaterialTheme.typography.labelLarge,
                 fontWeight = FontWeight.Bold,
-                color = if (selected) Color(0xFF0284C7) else Color(0xFF64748B)
+                color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
     }
@@ -521,21 +517,27 @@ fun AuthTextField(
     TextField(
         value = value,
         onValueChange = onValueChange,
-        placeholder = { Text(label, color = Color(0xFF94A3B8)) },
-        leadingIcon = { Icon(icon, null, tint = Color(0xFF64748B)) },
+        placeholder = { Text(label, color = MaterialTheme.colorScheme.onSurfaceVariant) },
+        leadingIcon = { Icon(icon, null, tint = MaterialTheme.colorScheme.onSurfaceVariant) },
         trailingIcon = if (isPassword) {
             {
                 IconButton(onClick = onToggleVisible) {
-                    Icon(if (passVisible) Icons.Default.VisibilityOff else Icons.Default.Visibility, null, tint = Color(0xFF64748B))
+                    Icon(
+                        if (passVisible) Icons.Default.VisibilityOff else Icons.Default.Visibility,
+                        null,
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
                 }
             }
         } else trailingIcon,
         visualTransformation = if (isPassword && !passVisible) PasswordVisualTransformation() else VisualTransformation.None,
         keyboardOptions = KeyboardOptions(keyboardType = keyboardType, imeAction = imeAction),
-        shape = RoundedCornerShape(16.dp),
+        shape = RoundedCornerShape(14.dp),
         colors = TextFieldDefaults.colors(
-            focusedContainerColor = Color(0xFFF1F5F9),
-            unfocusedContainerColor = Color(0xFFF1F5F9),
+            focusedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
+            unfocusedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
+            focusedTextColor = MaterialTheme.colorScheme.onSurface,
+            unfocusedTextColor = MaterialTheme.colorScheme.onSurface,
             focusedIndicatorColor = Color.Transparent,
             unfocusedIndicatorColor = Color.Transparent,
             disabledIndicatorColor = Color.Transparent

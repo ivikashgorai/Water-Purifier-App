@@ -28,6 +28,55 @@ data class Product(
     val isActive: Boolean = true
 )
 
+data class SavedAddress(
+    val id: String = "",
+    val fullName: String = "",
+    val phone: String = "",
+    val houseNo: String = "",
+    val area: String = "",
+    val landmark: String = "",
+    val city: String = "",
+    val state: String = "",
+    val pincode: String = "",
+    val label: String = "Home",
+    val lat: Double = 0.0,
+    val lng: Double = 0.0
+) {
+    fun toFormattedString(): String = buildString {
+        if (houseNo.isNotBlank()) append(houseNo.trim())
+        if (area.isNotBlank()) {
+            if (isNotEmpty()) append(", ")
+            append(area.trim())
+        }
+        if (landmark.isNotBlank()) {
+            if (isNotEmpty()) append(", Near ")
+            append(landmark.trim())
+        }
+        val cityState = listOfNotNull(
+            city.trim().takeIf { it.isNotEmpty() },
+            state.trim().takeIf { it.isNotEmpty() }
+        ).joinToString(", ")
+        if (cityState.isNotEmpty()) {
+            if (isNotEmpty()) append(", ")
+            append(cityState)
+        }
+        if (pincode.isNotBlank()) {
+            if (isNotEmpty()) append(" - ")
+            append(pincode.trim())
+        }
+    }
+}
+
+data class GeocodedAddress(
+    val displayName: String = "",
+    val area: String = "",
+    val city: String = "",
+    val state: String = "",
+    val pincode: String = "",
+    val lat: Double = 0.0,
+    val lng: Double = 0.0
+)
+
 data class CartItem(
     val product: Product,
     val qty: Int
@@ -51,9 +100,12 @@ data class Order(
     val items: List<OrderItem> = emptyList(),
     val totalAmount: Long = 0,
     val paymentId: String = "",
-    val paymentStatus: String = "Paid (Test)",
+    val paymentMethod: String = "Online Payment (Razorpay)",
+    val paymentStatus: String = "Paid",
     val orderStatus: String = "Placed",
     val deliveryAddress: String = "",
+    val lat: Double = 0.0,
+    val lng: Double = 0.0,
     val createdAtMillis: Long = 0L
 )
 
@@ -66,7 +118,26 @@ data class ServiceBooking(
     val serviceType: String = "Installation",
     val purifierModel: String = "",
     val preferredDate: String = "",
+    val timeSlot: String = "",
+    val issueReason: String = "",
     val address: String = "",
+    val lat: Double = 0.0,
+    val lng: Double = 0.0,
     val status: String = "Open",
     val createdAtMillis: Long = 0L
+)
+
+data class PushAlert(
+    val title: String,
+    val body: String,
+    val routeTab: Int = -1
+)
+
+data class AdminPushNotification(
+    val id: String = "",
+    val title: String = "",
+    val body: String = "",
+    val type: String = "",
+    val refId: String = "",
+    val routeTab: Int = -1
 )

@@ -35,6 +35,9 @@ dependencies {
 
     // Play Services Location
     implementation("com.google.android.gms:play-services-location:21.3.0")
+
+    // Razorpay Official Android SDK
+    implementation("com.razorpay:checkout:1.6.40")
 }
 
 android {
