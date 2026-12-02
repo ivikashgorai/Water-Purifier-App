@@ -37,6 +37,8 @@ class AppViewModel : ViewModel() {
         private set
     var bookings by mutableStateOf<List<ServiceBooking>>(emptyList())
         private set
+    var referrals by mutableStateOf<List<ReferralRecord>>(emptyList())
+        private set
     var addressSuggestions by mutableStateOf<List<String>>(emptyList())
         private set
     var mapSearchResults by mutableStateOf<List<GeocodedAddress>>(emptyList())
@@ -52,10 +54,12 @@ class AppViewModel : ViewModel() {
     private var ordersReg: ListenerRegistration? = null
     private var bookingsReg: ListenerRegistration? = null
     private var notificationsReg: ListenerRegistration? = null
+    private var referralsReg: ListenerRegistration? = null
 
     private var profileBaselineLoaded = false
     private var knownDealerStatus: String? = null
     private var knownUserRole: String? = null
+    private var knownReferralCredits: Long? = null
 
     private var ordersBaselineLoaded = false
     private val knownOrderStatuses = mutableMapOf<String, String>()
@@ -135,7 +139,8 @@ class AppViewModel : ViewModel() {
         phone: String,
         password: String,
         role: String,
-        businessName: String = ""
+        businessName: String = "",
+        referralCode: String = ""
     ) {
         val digitsOnlyPhone = phone.filter { it.isDigit() }
         val validationError = when {
@@ -159,11 +164,32 @@ class AppViewModel : ViewModel() {
                 isLoading = false
                 return@launch
             }
-            repo.signUp(name, validEmail, digitsOnlyPhone.takeLast(10), password, role, businessName, "")
+            repo.signUp(
+                name = name,
+                email = validEmail,
+                phone = digitsOnlyPhone.takeLast(10),
+                password = password,
+                role = role,
+                businessName = businessName,
+                address = "",
+                referralCodeInput = referralCode
+            )
                 .onSuccess { user ->
-                    successMessage = "Account created!"
+                    successMessage = if (user.referralCredits > 0L) {
+                        "Account created! ₹${user.referralCredits} referral bonus added!"
+                    } else {
+                        "Account created!"
+                    }
                     attachUserListeners(user.uid)
-                    if (role == "dealer") {
+                    if (user.referralCredits > 0L) {
+                        _pushAlerts.tryEmit(
+                            PushAlert(
+                                title = "Welcome! ₹${user.referralCredits} Bonus Credited",
+                                body = "Referral code ${user.referredByCode} applied. Use your wallet credit at checkout!",
+                                routeTab = 4
+                            )
+                        )
+                    } else if (role == "dealer") {
                         _pushAlerts.tryEmit(
                             PushAlert(
                                 title = "Dealer Application Submitted",
@@ -175,7 +201,7 @@ class AppViewModel : ViewModel() {
                         _pushAlerts.tryEmit(
                             PushAlert(
                                 title = "Welcome to AquaPure!",
-                                body = "Your account is active. Explore purifiers, filters, and certified technician services.",
+                                body = "Your account is active. Share your referral code (${user.referralCode}) to earn ₹200!",
                                 routeTab = 0
                             )
                         )
@@ -197,6 +223,7 @@ class AppViewModel : ViewModel() {
         selectedAddressId = null
         orders = emptyList()
         bookings = emptyList()
+        referrals = emptyList()
     }
 
     private fun removeAllListeners() {
@@ -207,12 +234,14 @@ class AppViewModel : ViewModel() {
         ordersReg?.remove()
         bookingsReg?.remove()
         notificationsReg?.remove()
+        referralsReg?.remove()
     }
 
     private fun resetAlertBaselines() {
         profileBaselineLoaded = false
         knownDealerStatus = null
         knownUserRole = null
+        knownReferralCredits = null
         ordersBaselineLoaded = false
         knownOrderStatuses.clear()
         knownOrderPaymentStatuses.clear()
@@ -230,8 +259,21 @@ class AppViewModel : ViewModel() {
             if (!profileBaselineLoaded) {
                 knownDealerStatus = profile.dealerStatus
                 knownUserRole = profile.role
+                knownReferralCredits = profile.referralCredits
                 profileBaselineLoaded = true
             } else {
+                val prevCredits = knownReferralCredits ?: 0L
+                if (profile.referralCredits > prevCredits) {
+                    val gained = profile.referralCredits - prevCredits
+                    _pushAlerts.tryEmit(
+                        PushAlert(
+                            title = "Referral Wallet Credited! +₹$gained",
+                            body = "Your AquaPure referral balance is now ₹${profile.referralCredits}.",
+                            routeTab = 4
+                        )
+                    )
+                }
+                knownReferralCredits = profile.referralCredits
                 if (profile.dealerStatus != knownDealerStatus) {
                     val newStatus = profile.dealerStatus
                     knownDealerStatus = newStatus
@@ -369,6 +411,7 @@ class AppViewModel : ViewModel() {
                 }
             }
         }
+        referralsReg = repo.listenUserReferrals(uid) { referrals = it }
     }
 
     fun saveAddress(address: SavedAddress, onDone: (SavedAddress) -> Unit = {}) {
@@ -496,13 +539,14 @@ class AppViewModel : ViewModel() {
         paymentId: String,
         lat: Double = 0.0,
         lng: Double = 0.0,
+        walletCreditUsed: Long = 0L,
         onDone: () -> Unit
     ) {
         val user = currentUser ?: return
         if (cart.isEmpty()) return
         viewModelScope.launch {
             isLoading = true
-            repo.placeOrder(user, cart, isApprovedDealer, address, paymentId, lat, lng)
+            repo.placeOrder(user, cart, isApprovedDealer, address, paymentId, lat, lng, walletCreditUsed)
                 .onSuccess { resultPayload ->
                     val parts = resultPayload.split("|", limit = 2)
                     val orderId = parts[0]

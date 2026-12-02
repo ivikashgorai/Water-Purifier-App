@@ -9,7 +9,11 @@ data class UserProfile(
     val dealerStatus: String = "none", // "none", "pending", "approved", "rejected"
     val businessName: String = "",
     val address: String = "",
-    val fcmToken: String = ""
+    val fcmToken: String = "",
+    val referralCode: String = "",
+    val referredBy: String = "",
+    val referredByCode: String = "",
+    val referralCredits: Long = 0L
 )
 
 data class Product(
@@ -106,6 +110,7 @@ data class Order(
     val deliveryAddress: String = "",
     val lat: Double = 0.0,
     val lng: Double = 0.0,
+    val walletCreditUsed: Long = 0L,
     val createdAtMillis: Long = 0L
 )
 
@@ -140,4 +145,17 @@ data class AdminPushNotification(
     val type: String = "",
     val refId: String = "",
     val routeTab: Int = -1
+)
+
+data class ReferralRecord(
+    val id: String = "",
+    val referrerUid: String = "",
+    val referrerName: String = "",
+    val refereeUid: String = "",
+    val refereeName: String = "",
+    val codeUsed: String = "",
+    val referrerReward: Long = 200L,
+    val refereeReward: Long = 100L,
+    val status: String = "Credited",
+    val createdAtMillis: Long = 0L
 )

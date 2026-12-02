@@ -79,6 +79,11 @@ fun CheckoutScreen(
     val totalUnits = vm.cart.sumOf { it.qty }
     val selectedAddress = vm.selectedAddress
     val isImeVisible = WindowInsets.ime.getBottom(LocalDensity.current) > 0
+    var useWalletCredit by remember { mutableStateOf(false) }
+    val availableCredit = vm.currentUser?.referralCredits ?: 0L
+    val maxUsableCredit = if (total > 1L) minOf(availableCredit, total - 1L) else 0L
+    val appliedCredit = if (useWalletCredit && maxUsableCredit > 0L && !isAddingAddress) maxUsableCredit else 0L
+    val payableTotal = (total - appliedCredit).coerceAtLeast(if (total > 0L) 1L else 0L)
 
     LaunchedEffect(area) {
         if (isAddingAddress && area.trim().length >= 3) {
@@ -569,6 +574,54 @@ fun CheckoutScreen(
                     )
                 }
 
+                if (maxUsableCredit > 0L && !isAddingAddress) {
+                    Surface(
+                        onClick = { useWalletCredit = !useWalletCredit },
+                        shape = RoundedCornerShape(12.dp),
+                        color = if (useWalletCredit) {
+                            if (isDark) Color(0xFF13313B) else Color(0xFFECFEFF)
+                        } else {
+                            scheme.surfaceVariant
+                        },
+                        border = BorderStroke(
+                            1.dp,
+                            if (useWalletCredit) scheme.secondary else scheme.outline
+                        ),
+                        tonalElevation = 0.dp,
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            Icon(
+                                Icons.Default.CardGiftcard,
+                                contentDescription = null,
+                                tint = scheme.secondary,
+                                modifier = Modifier.size(16.dp)
+                            )
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    "Use Referral Wallet (${currency.format(maxUsableCredit)} off)",
+                                    fontSize = 12.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = scheme.onSurface
+                                )
+                                Text(
+                                    "Balance: ${currency.format(availableCredit)}",
+                                    fontSize = 10.5.sp,
+                                    color = scheme.onSurfaceVariant
+                                )
+                            }
+                            Checkbox(
+                                checked = useWalletCredit,
+                                onCheckedChange = { useWalletCredit = it }
+                            )
+                        }
+                    }
+                }
+
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -576,12 +629,16 @@ fun CheckoutScreen(
                 ) {
                     Column {
                         Text(
-                            "$totalUnits ${if (totalUnits == 1) "unit" else "units"} · Free Delivery",
+                            if (appliedCredit > 0L) {
+                                "$totalUnits ${if (totalUnits == 1) "unit" else "units"} · Wallet -${currency.format(appliedCredit)}"
+                            } else {
+                                "$totalUnits ${if (totalUnits == 1) "unit" else "units"} · Free Delivery"
+                            },
                             fontSize = 11.sp,
-                            color = scheme.onSurfaceVariant
+                            color = if (appliedCredit > 0L) scheme.secondary else scheme.onSurfaceVariant
                         )
                         Text(
-                            "Total ${currency.format(total)}",
+                            "Total ${currency.format(payableTotal)}",
                             fontSize = 17.sp,
                             fontWeight = FontWeight.ExtraBold,
                             color = scheme.onSurface
@@ -594,7 +651,7 @@ fun CheckoutScreen(
                             val addr = selectedAddress ?: return@Button
                             onStartRazorpay(
                                 RazorpayLaunchRequest(
-                                    amountPaise = (total * 100).toInt(),
+                                    amountPaise = (payableTotal * 100).toInt(),
                                     customerName = addr.fullName,
                                     email = vm.currentUser?.email ?: "",
                                     phone = addr.phone.ifBlank { vm.currentUser?.phone ?: "" },
@@ -606,6 +663,7 @@ fun CheckoutScreen(
                                             paymentId = paymentId,
                                             lat = addr.lat,
                                             lng = addr.lng,
+                                            walletCreditUsed = appliedCredit,
                                             onDone = onOrderPlaced
                                         )
                                     }
@@ -639,7 +697,7 @@ fun CheckoutScreen(
                             )
                         } else {
                             Text(
-                                "Pay ${currency.format(total)}",
+                                "Pay ${currency.format(payableTotal)}",
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 13.5.sp,
                                 maxLines = 1,

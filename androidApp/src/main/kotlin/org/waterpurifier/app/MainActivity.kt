@@ -111,10 +111,11 @@ class MainActivity : ComponentActivity(), PaymentResultWithDataListener {
             AquaPureTheme(darkTheme = vm.darkMode) {
                 val view = LocalView.current
                 if (!view.isInEditMode) {
+                    val isDarkTopChrome = vm.darkMode || showSplash || vm.currentUser == null
                     SideEffect {
                         val window = (view.context as ComponentActivity).window
                         window.statusBarColor = Color.Transparent.toArgb()
-                        WindowInsetsControllerCompat(window, view).isAppearanceLightStatusBars = !vm.darkMode
+                        WindowInsetsControllerCompat(window, view).isAppearanceLightStatusBars = !isDarkTopChrome
                     }
                 }
                 Crossfade(targetState = showSplash, animationSpec = tween(500), label = "splashTransition") { isSplash ->
@@ -215,6 +216,7 @@ fun MainRoot(
     var showServiceHistory by remember { mutableStateOf(false) }
     var showUserInfo by remember { mutableStateOf(false) }
     var showSavedAddresses by remember { mutableStateOf(false) }
+    var showReferral by remember { mutableStateOf(false) }
     var shopCategory by remember { mutableStateOf("All") }
 
     LaunchedEffect(requestedTab) {
@@ -226,6 +228,7 @@ fun MainRoot(
             showServiceHistory = false
             showUserInfo = false
             showSavedAddresses = false
+            showReferral = false
             tab = requestedTab
             onConsumeRequestedTab()
         }
@@ -267,12 +270,17 @@ fun MainRoot(
         }
     }
 
-    val showBottomBar = selectedProduct == null && liveSelectedOrder == null && !showWishlist && !showCheckout && !showServiceHistory && !showUserInfo && !showSavedAddresses
+    val showBottomBar = selectedProduct == null && liveSelectedOrder == null && !showWishlist && !showCheckout && !showServiceHistory && !showUserInfo && !showSavedAddresses && !showReferral
     val isImeVisible = WindowInsets.ime.getBottom(LocalDensity.current) > 0
 
     Box(modifier = Modifier.fillMaxSize()) {
         Scaffold(
             containerColor = MaterialTheme.colorScheme.background,
+            contentWindowInsets = if (showBottomBar) {
+                WindowInsets.systemBars.union(WindowInsets.displayCutout)
+            } else {
+                WindowInsets(0, 0, 0, 0)
+            },
             bottomBar = {
                 FloatingAquaPureBottomBar(
                     visible = showBottomBar && !isImeVisible,
@@ -284,11 +292,12 @@ fun MainRoot(
         ) { padding ->
         val contentModifier = if (showBottomBar) {
             Modifier
+                .fillMaxSize()
                 .padding(padding)
                 .consumeWindowInsets(padding)
                 .imePadding()
         } else {
-            Modifier.consumeWindowInsets(padding)
+            Modifier.fillMaxSize()
         }
         Box(contentModifier) {
             when {
@@ -355,6 +364,12 @@ fun MainRoot(
                         onBack = { showSavedAddresses = false }
                     )
                 }
+                showReferral -> {
+                    ReferralScreen(
+                        vm = vm,
+                        onBack = { showReferral = false }
+                    )
+                }
                 showCheckout -> {
                     CheckoutScreen(
                         vm = vm,
@@ -405,7 +420,8 @@ fun MainRoot(
                             onOpenWishlist = { showWishlist = true },
                             onOpenServiceHistory = { showServiceHistory = true },
                             onOpenUserInfo = { showUserInfo = true },
-                            onOpenSavedAddresses = { showSavedAddresses = true }
+                            onOpenSavedAddresses = { showSavedAddresses = true },
+                            onOpenReferral = { showReferral = true }
                         )
                     }
                 }

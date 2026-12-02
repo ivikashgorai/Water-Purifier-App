@@ -54,6 +54,7 @@ fun AuthScreen(vm: AppViewModel) {
     var password by remember { mutableStateOf("") }
     var passVisible by remember { mutableStateOf(false) }
     var businessName by remember { mutableStateOf("") }
+    var referralCodeInput by remember { mutableStateOf("") }
     var showForgotDialog by remember { mutableStateOf(false) }
     var resetEmail by remember { mutableStateOf("") }
 
@@ -182,7 +183,9 @@ fun AuthScreen(vm: AppViewModel) {
 
         // 2. Curved Bottom Sheet Surface
         Box(
-            modifier = Modifier.fillMaxSize()
+            modifier = Modifier
+                .fillMaxSize()
+                .statusBarsPadding()
         ) {
             Surface(
                 modifier = Modifier
@@ -322,6 +325,15 @@ fun AuthScreen(vm: AppViewModel) {
                                     )
                                     Spacer(Modifier.height(16.dp))
                                 }
+
+                                AuthTextField(
+                                    value = referralCodeInput,
+                                    onValueChange = { referralCodeInput = it.uppercase().replace("\n", "").replace(" ", "") },
+                                    label = "Referral Code (Optional • Get ₹100)",
+                                    icon = Icons.Outlined.CardGiftcard,
+                                    singleLine = true
+                                )
+                                Spacer(Modifier.height(16.dp))
                             }
                         }
 
@@ -421,7 +433,8 @@ fun AuthScreen(vm: AppViewModel) {
                                     phone = phone,
                                     password = password,
                                     role = role,
-                                    businessName = if (role == "dealer") businessName else ""
+                                    businessName = if (role == "dealer") businessName else "",
+                                    referralCode = referralCodeInput
                                 )
                             } else {
                                 vm.signIn(email, password)

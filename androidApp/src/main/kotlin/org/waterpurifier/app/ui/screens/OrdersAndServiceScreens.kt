@@ -1181,7 +1181,8 @@ fun ProfileScreen(
     onOpenWishlist: () -> Unit = {},
     onOpenServiceHistory: () -> Unit = {},
     onOpenUserInfo: () -> Unit = {},
-    onOpenSavedAddresses: () -> Unit = {}
+    onOpenSavedAddresses: () -> Unit = {},
+    onOpenReferral: () -> Unit = {}
 ) {
     val user = vm.currentUser ?: return
     val scheme = MaterialTheme.colorScheme
@@ -1384,6 +1385,15 @@ fun ProfileScreen(
                         subtitle = "${vm.savedAddresses.size} saved ${if (vm.savedAddresses.size == 1) "address" else "addresses"}",
                         isDark = isDark,
                         onClick = onOpenSavedAddresses
+                    )
+                    Box(Modifier.fillMaxWidth().height(1.dp).background(scheme.outline))
+
+                    ProfileMenuRow(
+                        icon = Icons.Default.CardGiftcard,
+                        title = "Refer & Earn",
+                        subtitle = "Wallet: ₹${user.referralCredits} · Earn ₹200 per friend",
+                        isDark = isDark,
+                        onClick = onOpenReferral
                     )
                 }
             }

@@ -164,6 +164,17 @@ class FirebaseRepository {
         Result.success(cleaned)
     }
 
+    companion object {
+        const val REFERRER_BONUS = 200L
+        const val REFEREE_BONUS = 100L
+    }
+
+    private fun generateReferralCode(name: String, uid: String): String {
+        val letters = name.uppercase().filter { it.isLetter() }.take(3).padEnd(3, 'X')
+        val uidPart = uid.filter { it.isLetterOrDigit() }.take(4).uppercase().padEnd(4, '0')
+        return "AQUA-$letters$uidPart"
+    }
+
     suspend fun signUp(
         name: String,
         email: String,
@@ -171,12 +182,39 @@ class FirebaseRepository {
         password: String,
         role: String,
         businessName: String = "",
-        address: String = ""
+        address: String = "",
+        referralCodeInput: String = ""
     ): Result<UserProfile> = runCatching {
         val cleanEmail = email.trim().lowercase()
+        val cleanRefInput = referralCodeInput.trim().uppercase()
+
         val res = auth.createUserWithEmailAndPassword(cleanEmail, password).await()
         val uid = res.user?.uid ?: error("Account creation failed")
+
+        var referrerUid = ""
+        var referrerName = ""
+        if (cleanRefInput.isNotBlank()) {
+            val refDoc = runCatching {
+                db.collection("users")
+                    .whereEqualTo("referralCode", cleanRefInput)
+                    .limit(1)
+                    .get()
+                    .await()
+                    .documents
+                    .firstOrNull()
+            }.getOrNull()
+            if (refDoc == null) {
+                runCatching { res.user?.delete()?.await() }
+                error("Invalid referral code '$cleanRefInput'. Check the code or leave it blank.")
+            }
+            referrerUid = refDoc.id
+            referrerName = refDoc.getString("name") ?: "AquaPure Member"
+        }
+
         val dealerStatus = if (role == "dealer") "pending" else "none"
+        val ownCode = generateReferralCode(name, uid)
+        val welcomeBonus = if (referrerUid.isNotBlank() && referrerUid != uid) REFEREE_BONUS else 0L
+
         val profile = hashMapOf(
             "uid" to uid,
             "name" to name.trim(),
@@ -186,26 +224,90 @@ class FirebaseRepository {
             "dealerStatus" to dealerStatus,
             "businessName" to businessName.trim(),
             "address" to address.trim(),
+            "referralCode" to ownCode,
+            "referredBy" to referrerUid,
+            "referredByCode" to if (referrerUid.isNotBlank()) cleanRefInput else "",
+            "referralCredits" to welcomeBonus,
             "createdAt" to FieldValue.serverTimestamp()
         )
         db.collection("users").document(uid).set(profile).await()
+
+        if (referrerUid.isNotBlank() && referrerUid != uid) {
+            runCatching {
+                db.collection("users").document(referrerUid)
+                    .update("referralCredits", FieldValue.increment(REFERRER_BONUS))
+                    .await()
+
+                db.collection("referrals").add(
+                    hashMapOf(
+                        "referrerUid" to referrerUid,
+                        "referrerName" to referrerName,
+                        "refereeUid" to uid,
+                        "refereeName" to name.trim(),
+                        "codeUsed" to cleanRefInput,
+                        "referrerReward" to REFERRER_BONUS,
+                        "refereeReward" to REFEREE_BONUS,
+                        "status" to "Credited",
+                        "createdAt" to FieldValue.serverTimestamp()
+                    )
+                ).await()
+
+                db.collection("users").document(referrerUid).collection("notifications").add(
+                    hashMapOf(
+                        "title" to "Referral Bonus! +₹$REFERRER_BONUS",
+                        "body" to "${name.trim()} joined AquaPure with your code ($cleanRefInput). ₹$REFERRER_BONUS wallet credit added!",
+                        "type" to "referral_bonus",
+                        "refId" to cleanRefInput,
+                        "routeTab" to 4,
+                        "pushedToDevice" to false,
+                        "createdAt" to FieldValue.serverTimestamp()
+                    )
+                ).await()
+            }.onFailure { err ->
+                Log.w("AquaPureReferral", "Referral credit error: ${err.localizedMessage}")
+            }
+        }
+
         syncFcmToken(uid)
-        UserProfile(uid, name.trim(), cleanEmail, phone.trim(), role, dealerStatus, businessName.trim(), address.trim())
+        UserProfile(
+            uid = uid,
+            name = name.trim(),
+            email = cleanEmail,
+            phone = phone.trim(),
+            role = role,
+            dealerStatus = dealerStatus,
+            businessName = businessName.trim(),
+            address = address.trim(),
+            referralCode = ownCode,
+            referredBy = referrerUid,
+            referredByCode = if (referrerUid.isNotBlank()) cleanRefInput else "",
+            referralCredits = welcomeBonus
+        )
     }
 
     suspend fun fetchUserProfile(uid: String): UserProfile {
         val snap = db.collection("users").document(uid).get().await()
         syncFcmToken(uid)
+        val name = snap.getString("name") ?: ""
+        val storedCode = snap.getString("referralCode").orEmpty().ifBlank {
+            generateReferralCode(name, uid).also { code ->
+                db.collection("users").document(uid).set(mapOf("referralCode" to code), SetOptions.merge())
+            }
+        }
         return UserProfile(
             uid = uid,
-            name = snap.getString("name") ?: "",
+            name = name,
             email = snap.getString("email") ?: "",
             phone = snap.getString("phone") ?: "",
             role = snap.getString("role") ?: "customer",
             dealerStatus = snap.getString("dealerStatus") ?: "none",
             businessName = snap.getString("businessName") ?: "",
             address = snap.getString("address") ?: "",
-            fcmToken = snap.getString("fcmToken") ?: ""
+            fcmToken = snap.getString("fcmToken") ?: "",
+            referralCode = storedCode,
+            referredBy = snap.getString("referredBy") ?: "",
+            referredByCode = snap.getString("referredByCode") ?: "",
+            referralCredits = snap.getLong("referralCredits") ?: 0L
         )
     }
 
@@ -221,21 +323,54 @@ class FirebaseRepository {
     fun listenUserProfile(uid: String, onUpdate: (UserProfile) -> Unit): ListenerRegistration {
         return db.collection("users").document(uid).addSnapshotListener { snap, _ ->
             if (snap != null && snap.exists()) {
+                val name = snap.getString("name") ?: ""
+                val storedCode = snap.getString("referralCode").orEmpty().ifBlank {
+                    generateReferralCode(name, uid).also { code ->
+                        db.collection("users").document(uid).set(mapOf("referralCode" to code), SetOptions.merge())
+                    }
+                }
                 onUpdate(
                     UserProfile(
                         uid = uid,
-                        name = snap.getString("name") ?: "",
+                        name = name,
                         email = snap.getString("email") ?: "",
                         phone = snap.getString("phone") ?: "",
                         role = snap.getString("role") ?: "customer",
                         dealerStatus = snap.getString("dealerStatus") ?: "none",
                         businessName = snap.getString("businessName") ?: "",
                         address = snap.getString("address") ?: "",
-                        fcmToken = snap.getString("fcmToken") ?: ""
+                        fcmToken = snap.getString("fcmToken") ?: "",
+                        referralCode = storedCode,
+                        referredBy = snap.getString("referredBy") ?: "",
+                        referredByCode = snap.getString("referredByCode") ?: "",
+                        referralCredits = snap.getLong("referralCredits") ?: 0L
                     )
                 )
             }
         }
+    }
+
+    fun listenUserReferrals(uid: String, onUpdate: (List<ReferralRecord>) -> Unit): ListenerRegistration {
+        return db.collection("referrals")
+            .whereEqualTo("referrerUid", uid)
+            .addSnapshotListener { snap, _ ->
+                if (snap == null) return@addSnapshotListener
+                val list = snap.documents.map { doc ->
+                    ReferralRecord(
+                        id = doc.id,
+                        referrerUid = doc.getString("referrerUid") ?: "",
+                        referrerName = doc.getString("referrerName") ?: "",
+                        refereeUid = doc.getString("refereeUid") ?: "",
+                        refereeName = doc.getString("refereeName") ?: "AquaPure Member",
+                        codeUsed = doc.getString("codeUsed") ?: "",
+                        referrerReward = doc.getLong("referrerReward") ?: REFERRER_BONUS,
+                        refereeReward = doc.getLong("refereeReward") ?: REFEREE_BONUS,
+                        status = doc.getString("status") ?: "Credited",
+                        createdAtMillis = doc.getTimestamp("createdAt")?.toDate()?.time ?: 0L
+                    )
+                }.sortedByDescending { it.createdAtMillis }
+                onUpdate(list)
+            }
     }
 
     fun listenUserNotifications(
@@ -383,7 +518,8 @@ class FirebaseRepository {
         address: String,
         paymentId: String,
         lat: Double = 0.0,
-        lng: Double = 0.0
+        lng: Double = 0.0,
+        walletCreditUsed: Long = 0L
     ): Result<String> = runCatching {
         val ref = db.collection("orders").document()
         val shortId = "ORD-${ref.id.take(6).uppercase()}"
@@ -397,10 +533,12 @@ class FirebaseRepository {
                 "imageUrl" to c.product.imageUrl
             )
         }
-        val total = cart.sumOf { c ->
+        val subtotal = cart.sumOf { c ->
             val unitPrice = if (isApprovedDealer) c.product.wholesalePrice else c.product.retailPrice
             unitPrice * c.qty
         }
+        val appliedCredit = walletCreditUsed.coerceIn(0L, (subtotal - 1L).coerceAtLeast(0L))
+        val total = (subtotal - appliedCredit).coerceAtLeast(1L)
         val orderDoc = hashMapOf(
             "orderId" to shortId,
             "userId" to user.uid,
@@ -409,6 +547,7 @@ class FirebaseRepository {
             "userRole" to user.role,
             "items" to items,
             "totalAmount" to total,
+            "walletCreditUsed" to appliedCredit,
             "paymentId" to paymentId,
             "paymentMethod" to "Online Payment (Razorpay)",
             "paymentStatus" to "Paid",
@@ -419,6 +558,13 @@ class FirebaseRepository {
             "createdAt" to FieldValue.serverTimestamp()
         )
         ref.set(orderDoc).await()
+        if (appliedCredit > 0L) {
+            runCatching {
+                db.collection("users").document(user.uid)
+                    .update("referralCredits", FieldValue.increment(-appliedCredit))
+                    .await()
+            }
+        }
         val recipientEmail = user.email.ifBlank { auth.currentUser?.email.orEmpty() }.trim()
         val itemsSummary = cart.joinToString(", ") { "${it.product.name} x${it.qty}" }
         val emailWarning = if (recipientEmail.isNotBlank()) {
@@ -587,6 +733,7 @@ class FirebaseRepository {
                         deliveryAddress = doc.getString("deliveryAddress") ?: "",
                         lat = doc.getDouble("lat") ?: 0.0,
                         lng = doc.getDouble("lng") ?: 0.0,
+                        walletCreditUsed = doc.getLong("walletCreditUsed") ?: 0L,
                         createdAtMillis = doc.getTimestamp("createdAt")?.toDate()?.time ?: 0L
                     )
                 }.sortedByDescending { it.createdAtMillis }

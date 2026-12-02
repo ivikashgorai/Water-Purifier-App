@@ -532,6 +532,13 @@ fun OrderDetailScreen(
                         label = "Items Subtotal",
                         value = currency.format(itemsSubtotal)
                     )
+                    if (order.walletCreditUsed > 0L) {
+                        InvoiceKeyValueRow(
+                            label = "Referral Wallet Discount",
+                            value = "-${currency.format(order.walletCreditUsed)}",
+                            valueColor = if (isDark) Color(0xFF6EE7B7) else Color(0xFF0F766E)
+                        )
+                    }
                     InvoiceKeyValueRow(
                         label = "Delivery",
                         value = "FREE",

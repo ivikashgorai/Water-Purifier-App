@@ -1555,6 +1555,7 @@ private fun FilterAndSortBottomSheet(
                     shadowElevation = if (colors.isDark) 0.dp else 8.dp,
                     modifier = Modifier
                         .fillMaxWidth()
+                        .statusBarsPadding()
                         .fillMaxHeight(0.86f)
                         .clickable(
                             interactionSource = remember { MutableInteractionSource() },

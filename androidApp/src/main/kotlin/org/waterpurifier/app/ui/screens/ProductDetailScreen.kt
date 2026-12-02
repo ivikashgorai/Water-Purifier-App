@@ -37,6 +37,7 @@ import coil.compose.AsyncImage
 import kotlinx.coroutines.delay
 import org.waterpurifier.app.model.Product
 import org.waterpurifier.app.ui.AppViewModel
+import org.waterpurifier.app.ui.components.ImageLightboxDialog
 import org.waterpurifier.app.ui.theme.LocalIsDarkTheme
 import java.text.NumberFormat
 import java.util.*
@@ -1381,63 +1382,15 @@ private fun DetailBottomActionBar(
 @Composable
 private fun ZoomImageDialog(
     product: Product,
-    colors: DetailColors,
+    @Suppress("UNUSED_PARAMETER") colors: DetailColors,
     onDismiss: () -> Unit
 ) {
-    Dialog(
-        onDismissRequest = onDismiss,
-        properties = DialogProperties(usePlatformDefaultWidth = false)
-    ) {
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(Color(0xFF050A14).copy(alpha = 0.96f))
-                .clickable { onDismiss() }
-        ) {
-            AsyncImage(
-                model = product.imageUrl,
-                contentDescription = product.name,
-                contentScale = ContentScale.Fit,
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(24.dp)
-            )
-            Surface(
-                onClick = onDismiss,
-                shape = CircleShape,
-                color = colors.cardSurface.copy(alpha = 0.9f),
-                border = BorderStroke(1.dp, colors.border),
-                modifier = Modifier
-                    .align(Alignment.TopEnd)
-                    .statusBarsPadding()
-                    .padding(16.dp)
-                    .size(40.dp)
-            ) {
-                Box(contentAlignment = Alignment.Center) {
-                    Icon(Icons.Default.Close, contentDescription = "Close zoom", tint = colors.textPrimary, modifier = Modifier.size(20.dp))
-                }
-            }
-            Surface(
-                color = colors.cardSurface.copy(alpha = 0.88f),
-                shape = RoundedCornerShape(14.dp),
-                border = BorderStroke(1.dp, colors.border),
-                modifier = Modifier
-                    .align(Alignment.BottomCenter)
-                    .navigationBarsPadding()
-                    .padding(horizontal = 20.dp, vertical = 20.dp)
-            ) {
-                Text(
-                    product.name,
-                    color = colors.textPrimary,
-                    fontSize = 12.5.sp,
-                    fontWeight = FontWeight.Bold,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 9.dp)
-                )
-            }
-        }
-    }
+    ImageLightboxDialog(
+        imageUrl = product.imageUrl,
+        title = product.name,
+        subtitle = "Pinch, pan or double-tap to zoom",
+        onDismiss = onDismiss
+    )
 }
 
 private fun formatSpecKey(raw: String): String {
