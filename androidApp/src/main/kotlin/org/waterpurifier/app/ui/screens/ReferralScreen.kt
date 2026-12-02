@@ -191,100 +191,142 @@ fun ReferralScreen(
                             }
                         }
 
-                        // Referral Code Box
-                        Box(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clip(RoundedCornerShape(14.dp))
-                                .background(Color.White.copy(alpha = 0.12f))
-                                .border(1.dp, Color.White.copy(alpha = 0.25f), RoundedCornerShape(14.dp))
-                                .padding(horizontal = 14.dp, vertical = 12.dp)
-                        ) {
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.SpaceBetween
+                        // Referral Code Box + Full-Width Action Buttons
+                        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .clip(RoundedCornerShape(14.dp))
+                                    .background(Color.White.copy(alpha = 0.12f))
+                                    .border(1.dp, Color.White.copy(alpha = 0.25f), RoundedCornerShape(14.dp))
+                                    .padding(horizontal = 14.dp, vertical = 12.dp)
                             ) {
-                                Column {
-                                    Text(
-                                        "YOUR INVITE CODE",
-                                        fontSize = 9.5.sp,
-                                        fontWeight = FontWeight.Bold,
-                                        color = Color(0xFFA5F3FC),
-                                        letterSpacing = 1.sp
-                                    )
-                                    Spacer(Modifier.height(2.dp))
-                                    Text(
-                                        text = user.referralCode.ifBlank { "AQUA-MEMBER" },
-                                        fontSize = 18.sp,
-                                        fontWeight = FontWeight.ExtraBold,
-                                        fontFamily = FontFamily.Monospace,
-                                        color = Color.White
-                                    )
-                                }
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.SpaceBetween
+                                ) {
+                                    Column(modifier = Modifier.weight(1f)) {
+                                        Text(
+                                            "YOUR INVITE CODE",
+                                            fontSize = 9.5.sp,
+                                            fontWeight = FontWeight.Bold,
+                                            color = Color(0xFFA5F3FC),
+                                            letterSpacing = 1.sp
+                                        )
+                                        Spacer(Modifier.height(3.dp))
+                                        Text(
+                                            text = user.referralCode.ifBlank { "AQUA-MEMBER" },
+                                            fontSize = 20.sp,
+                                            fontWeight = FontWeight.ExtraBold,
+                                            fontFamily = FontFamily.Monospace,
+                                            color = Color.White,
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis
+                                        )
+                                    }
 
-                                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                     Surface(
                                         onClick = {
                                             clipboard.setText(AnnotatedString(user.referralCode))
                                             vm.successMessage = "Referral code ${user.referralCode} copied!"
                                         },
                                         shape = CircleShape,
-                                        color = Color.White.copy(alpha = 0.18f),
+                                        color = Color.White.copy(alpha = 0.16f),
                                         tonalElevation = 0.dp
                                     ) {
-                                        Row(
-                                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
-                                            verticalAlignment = Alignment.CenterVertically,
-                                            horizontalArrangement = Arrangement.spacedBy(5.dp)
+                                        Box(
+                                            modifier = Modifier.padding(9.dp),
+                                            contentAlignment = Alignment.Center
                                         ) {
                                             Icon(
                                                 Icons.Default.ContentCopy,
                                                 contentDescription = "Copy code",
                                                 tint = Color.White,
-                                                modifier = Modifier.size(14.dp)
-                                            )
-                                            Text(
-                                                "Copy",
-                                                fontSize = 12.sp,
-                                                fontWeight = FontWeight.Bold,
-                                                color = Color.White
+                                                modifier = Modifier.size(16.dp)
                                             )
                                         }
                                     }
+                                }
+                            }
 
-                                    Surface(
-                                        onClick = {
-                                            val shareText = "Join AquaPure Smart Water Systems! Use my referral code ${user.referralCode} during Sign Up to get ₹${FirebaseRepository.REFEREE_BONUS} wallet credit on your first purifier or filter order."
-                                            val intent = Intent(Intent.ACTION_SEND).apply {
-                                                type = "text/plain"
-                                                putExtra(Intent.EXTRA_SUBJECT, "AquaPure Referral Invite")
-                                                putExtra(Intent.EXTRA_TEXT, shareText)
-                                            }
-                                            context.startActivity(Intent.createChooser(intent, "Share Referral Code"))
-                                        },
-                                        shape = CircleShape,
-                                        color = Color.White,
-                                        tonalElevation = 0.dp
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(10.dp)
+                            ) {
+                                Surface(
+                                    onClick = {
+                                        clipboard.setText(AnnotatedString(user.referralCode))
+                                        vm.successMessage = "Referral code ${user.referralCode} copied!"
+                                    },
+                                    shape = CircleShape,
+                                    color = Color.White.copy(alpha = 0.16f),
+                                    border = BorderStroke(1.dp, Color.White.copy(alpha = 0.25f)),
+                                    tonalElevation = 0.dp,
+                                    modifier = Modifier
+                                        .weight(1f)
+                                        .height(44.dp)
+                                ) {
+                                    Row(
+                                        modifier = Modifier.fillMaxSize(),
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.Center
                                     ) {
-                                        Row(
-                                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
-                                            verticalAlignment = Alignment.CenterVertically,
-                                            horizontalArrangement = Arrangement.spacedBy(5.dp)
-                                        ) {
-                                            Icon(
-                                                Icons.Default.Share,
-                                                contentDescription = "Share code",
-                                                tint = Color(0xFF0F2942),
-                                                modifier = Modifier.size(14.dp)
-                                            )
-                                            Text(
-                                                "Share",
-                                                fontSize = 12.sp,
-                                                fontWeight = FontWeight.ExtraBold,
-                                                color = Color(0xFF0F2942)
-                                            )
+                                        Icon(
+                                            Icons.Default.ContentCopy,
+                                            contentDescription = "Copy code",
+                                            tint = Color.White,
+                                            modifier = Modifier.size(15.dp)
+                                        )
+                                        Spacer(Modifier.width(6.dp))
+                                        Text(
+                                            "Copy Code",
+                                            fontSize = 13.sp,
+                                            fontWeight = FontWeight.Bold,
+                                            color = Color.White,
+                                            maxLines = 1,
+                                            softWrap = false
+                                        )
+                                    }
+                                }
+
+                                Surface(
+                                    onClick = {
+                                        val shareText = "Join AquaPure Smart Water Systems! Use my referral code ${user.referralCode} during Sign Up to get ₹${FirebaseRepository.REFEREE_BONUS} wallet credit on your first purifier or filter order."
+                                        val intent = Intent(Intent.ACTION_SEND).apply {
+                                            type = "text/plain"
+                                            putExtra(Intent.EXTRA_SUBJECT, "AquaPure Referral Invite")
+                                            putExtra(Intent.EXTRA_TEXT, shareText)
                                         }
+                                        context.startActivity(Intent.createChooser(intent, "Share Referral Code"))
+                                    },
+                                    shape = CircleShape,
+                                    color = Color.White,
+                                    tonalElevation = 0.dp,
+                                    modifier = Modifier
+                                        .weight(1f)
+                                        .height(44.dp)
+                                ) {
+                                    Row(
+                                        modifier = Modifier.fillMaxSize(),
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.Center
+                                    ) {
+                                        Icon(
+                                            Icons.Default.Share,
+                                            contentDescription = "Share code",
+                                            tint = Color(0xFF0F2942),
+                                            modifier = Modifier.size(15.dp)
+                                        )
+                                        Spacer(Modifier.width(6.dp))
+                                        Text(
+                                            "Share",
+                                            fontSize = 13.sp,
+                                            fontWeight = FontWeight.ExtraBold,
+                                            color = Color(0xFF0F2942),
+                                            maxLines = 1,
+                                            softWrap = false
+                                        )
                                     }
                                 }
                             }
