@@ -47,6 +47,7 @@ import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -267,20 +268,29 @@ fun MainRoot(
     }
 
     val showBottomBar = selectedProduct == null && liveSelectedOrder == null && !showWishlist && !showCheckout && !showServiceHistory && !showUserInfo && !showSavedAddresses
+    val isImeVisible = WindowInsets.ime.getBottom(LocalDensity.current) > 0
 
     Box(modifier = Modifier.fillMaxSize()) {
         Scaffold(
             containerColor = MaterialTheme.colorScheme.background,
             bottomBar = {
                 FloatingAquaPureBottomBar(
-                    visible = showBottomBar,
+                    visible = showBottomBar && !isImeVisible,
                     selectedTab = tab,
                     cartCount = vm.cart.size,
                     onSelectTab = { tab = it }
                 )
             }
         ) { padding ->
-        Box(Modifier.padding(if (showBottomBar) padding else PaddingValues(0.dp))) {
+        val contentModifier = if (showBottomBar) {
+            Modifier
+                .padding(padding)
+                .consumeWindowInsets(padding)
+                .imePadding()
+        } else {
+            Modifier.consumeWindowInsets(padding)
+        }
+        Box(contentModifier) {
             when {
                 selectedProduct != null -> {
                     ProductDetailScreen(

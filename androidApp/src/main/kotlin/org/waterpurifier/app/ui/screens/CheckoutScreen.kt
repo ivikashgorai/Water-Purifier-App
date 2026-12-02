@@ -25,6 +25,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -77,6 +78,7 @@ fun CheckoutScreen(
     val total = vm.cart.sumOf { vm.unitPrice(it.product) * it.qty }
     val totalUnits = vm.cart.sumOf { it.qty }
     val selectedAddress = vm.selectedAddress
+    val isImeVisible = WindowInsets.ime.getBottom(LocalDensity.current) > 0
 
     LaunchedEffect(area) {
         if (isAddingAddress && area.trim().length >= 3) {
@@ -165,6 +167,7 @@ fun CheckoutScreen(
         Column(
             modifier = Modifier
                 .weight(1f)
+                .imePadding()
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = 16.dp, vertical = 14.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
@@ -520,9 +523,12 @@ fun CheckoutScreen(
                     }
                 }
             }
+
+            Spacer(Modifier.height(24.dp))
         }
 
-        // Bottom Payment Summary Card
+        // Bottom Payment Summary Card (slides out while keyboard is open so form fields stay clear)
+        AnimatedVisibility(visible = !isImeVisible) {
         Surface(
             color = scheme.surface,
             tonalElevation = 0.dp,
@@ -643,6 +649,7 @@ fun CheckoutScreen(
                     }
                 }
             }
+        }
         }
         }
 

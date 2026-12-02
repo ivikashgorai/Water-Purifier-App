@@ -33,6 +33,10 @@ class FirebaseRepository {
         fetchUserProfile(uid)
     }
 
+    suspend fun sendPasswordResetEmail(email: String): Result<Unit> = runCatching {
+        auth.sendPasswordResetEmail(email.trim().lowercase()).await()
+    }
+
     suspend fun validateEmailForSignUp(rawEmail: String): Result<String> = withContext(Dispatchers.IO) {
         val cleaned = rawEmail.trim().lowercase()
         val strictEmailRegex = Regex("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$")
@@ -166,8 +170,8 @@ class FirebaseRepository {
         phone: String,
         password: String,
         role: String,
-        businessName: String,
-        address: String
+        businessName: String = "",
+        address: String = ""
     ): Result<UserProfile> = runCatching {
         val cleanEmail = email.trim().lowercase()
         val res = auth.createUserWithEmailAndPassword(cleanEmail, password).await()

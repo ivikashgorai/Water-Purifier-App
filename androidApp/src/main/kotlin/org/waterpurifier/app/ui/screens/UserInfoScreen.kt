@@ -118,9 +118,9 @@ fun UserInfoScreen(
         Column(
             modifier = Modifier
                 .weight(1f)
+                .windowInsetsPadding(WindowInsets.ime.union(WindowInsets.navigationBars))
                 .verticalScroll(rememberScrollState())
-                .padding(16.dp)
-                .navigationBarsPadding(),
+                .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
             // Avatar + Identity Banner Card
@@ -526,9 +526,9 @@ fun SavedAddressesScreen(
             Column(
                 modifier = Modifier
                     .weight(1f)
+                    .windowInsetsPadding(WindowInsets.ime.union(WindowInsets.navigationBars))
                     .verticalScroll(rememberScrollState())
-                    .padding(16.dp)
-                    .navigationBarsPadding(),
+                    .padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 if (showAddForm || savedAddresses.isEmpty()) {
@@ -681,6 +681,8 @@ fun SavedAddressesScreen(
                         }
                     }
                 }
+
+                Spacer(Modifier.height(28.dp))
             }
         }
 

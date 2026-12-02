@@ -1096,7 +1096,7 @@ fun ServiceScreen(
             }
         }
 
-        Spacer(Modifier.height(12.dp))
+        Spacer(Modifier.height(28.dp))
     }
 }
 

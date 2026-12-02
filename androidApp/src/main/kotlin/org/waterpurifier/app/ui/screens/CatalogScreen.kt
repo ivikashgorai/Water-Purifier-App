@@ -1523,7 +1523,10 @@ private fun FilterAndSortBottomSheet(
 
     Dialog(
         onDismissRequest = onDismiss,
-        properties = DialogProperties(usePlatformDefaultWidth = false)
+        properties = DialogProperties(
+            usePlatformDefaultWidth = false,
+            decorFitsSystemWindows = false
+        )
     ) {
         Box(
             modifier = Modifier
@@ -1562,7 +1565,7 @@ private fun FilterAndSortBottomSheet(
                     Column(
                         modifier = Modifier
                             .fillMaxSize()
-                            .navigationBarsPadding()
+                            .windowInsetsPadding(WindowInsets.ime.union(WindowInsets.navigationBars))
                     ) {
                         Box(
                             modifier = Modifier

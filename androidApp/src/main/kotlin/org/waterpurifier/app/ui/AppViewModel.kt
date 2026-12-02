@@ -99,9 +99,32 @@ class AppViewModel : ViewModel() {
         viewModelScope.launch {
             isLoading = true
             errorMessage = null
+            successMessage = null
             repo.signIn(cleanEmail, password)
                 .onSuccess { user -> attachUserListeners(user.uid) }
                 .onFailure { errorMessage = it.localizedMessage ?: "Sign in failed" }
+            isLoading = false
+        }
+    }
+
+    fun sendPasswordReset(email: String, onSent: () -> Unit = {}) {
+        val cleanEmail = email.trim().lowercase()
+        if (cleanEmail.isBlank() || !android.util.Patterns.EMAIL_ADDRESS.matcher(cleanEmail).matches()) {
+            errorMessage = "Please enter a valid email address to reset your password."
+            return
+        }
+        viewModelScope.launch {
+            isLoading = true
+            errorMessage = null
+            successMessage = null
+            repo.sendPasswordResetEmail(cleanEmail)
+                .onSuccess {
+                    successMessage = "Password reset link sent to $cleanEmail. Check your inbox or spam folder."
+                    onSent()
+                }
+                .onFailure { err ->
+                    errorMessage = err.localizedMessage ?: "Could not send password reset email."
+                }
             isLoading = false
         }
     }
@@ -112,15 +135,13 @@ class AppViewModel : ViewModel() {
         phone: String,
         password: String,
         role: String,
-        businessName: String,
-        address: String
+        businessName: String = ""
     ) {
         val digitsOnlyPhone = phone.filter { it.isDigit() }
         val validationError = when {
             name.isBlank() -> "Please enter your full name."
             digitsOnlyPhone.length < 10 -> "Please enter a valid 10-digit phone number."
             role == "dealer" && businessName.isBlank() -> "Please enter your business name."
-            address.isBlank() -> "Please enter or pick your delivery address."
             password.length < 6 -> "Password must be at least 6 characters."
             else -> null
         }
@@ -138,7 +159,7 @@ class AppViewModel : ViewModel() {
                 isLoading = false
                 return@launch
             }
-            repo.signUp(name, validEmail, digitsOnlyPhone.takeLast(10), password, role, businessName, address)
+            repo.signUp(name, validEmail, digitsOnlyPhone.takeLast(10), password, role, businessName, "")
                 .onSuccess { user ->
                     successMessage = "Account created!"
                     attachUserListeners(user.uid)
